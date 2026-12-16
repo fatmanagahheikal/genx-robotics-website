@@ -2,6 +2,8 @@
 
 An Arabic website for children's robotics courses (ages 10 to 18), with a robot to drive, a game to play and a friendly sign-up form.
 
+**[Open the live demo](https://fatmanagahheikal.github.io/genx-robotics-website/)** · [Play robot sumo](https://fatmanagahheikal.github.io/genx-robotics-website/sumo.html)
+
 ![Home page with a robot following a track, a countdown and course buttons](docs/images/home.png)
 
 **Built with:** HTML · CSS · JavaScript · SVG · Canvas · Google Apps Script. No frameworks and no build step.
@@ -52,7 +54,7 @@ The orange robot behaves like a real sumo robot. It searches with a distance sen
 
 ## Run it
 
-Open `index.html` in a browser. The fonts need an internet connection.
+Use the [live demo](https://fatmanagahheikal.github.io/genx-robotics-website/), or open `index.html` in a browser. The fonts need an internet connection.
 
 | File | Contents |
 |---|---|
