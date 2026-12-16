@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجّل الآن · GenX</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* Registration page for the GenX kids site.
+   Same look as the home page: "سما وشمس" + the bright orange touches (version 2), blue "Gen" and a blue X in the orange box.
+   Orange is only a fill with navy text on it, never text on white. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 17px/1.75 "Cairo", "Segoe UI", Tahoma, sans-serif; }
+img, svg { display: block; max-width: 100%; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+
+.site { --bg: #E4F3FF; --bg2: #FFF8D6; --sun: #FFE27A; --sky: #BFE3FF; --primary: #1769C9; --ink: #0E2D52; --text: #3A4A5C;
+  --c1: #CFE9FF; --c2: #FFF0B3; --c3: #DDEBFF; --robot: #1769C9; --mascot: #6EB8F5;
+  --orange: #FF9500; --orange-hi: #FFB72E; --orange-lo: #FF8000; --glow: rgba(255, 149, 0, .45);
+  --line: #CFE0F2; --field: #F7FBFF; --muted: #5E6E82; --bad: #B3261E;
+  --head: "Baloo Bhaijaan 2", "Cairo", sans-serif;
+  background: var(--bg); color: var(--text); overflow-x: hidden; }
+.site h1, .site h2, .site h3, .site h4 { font-family: var(--head); color: var(--ink); margin: 0; line-height: 1.25; text-wrap: balance; }
+.site p { margin: 0; }
+
+/* demo ribbon: shown only while neither CONFIG.sheetUrl nor CONFIG.whatsapp is set */
+.demo-bar { background: var(--ink); color: #fff; text-align: center; font: 700 14px/1.6 "Cairo"; padding: 8px 16px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 26px; border-radius: 999px; font: 700 17px/1.2 "Cairo"; text-decoration: none; border: 2.5px solid transparent; cursor: pointer; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.btn:disabled { cursor: wait; opacity: .8; transform: none; }
+.b-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, .14); }
+.b-ghost { background: #fff; color: var(--primary); border-color: var(--primary); }
+.b-sun { background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%, var(--orange-lo)); color: var(--ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .12), 0 10px 26px var(--glow), inset 0 2px 0 rgba(255, 255, 255, .45); }
+.btn.big { padding: 14px 32px; font-size: 18px; }
+.spin { width: 18px; height: 18px; border: 3px solid rgba(14, 45, 82, .25); border-top-color: var(--ink); border-radius: 50%; animation: spin .8s linear infinite; }
+
+/* nav */
+.p-nav-shell { padding: 14px 0 0; }
+.p-nav { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 24px; padding: 10px 12px 10px 22px; box-shadow: 0 8px 0 rgba(14, 45, 82, .05), 0 10px 30px rgba(14, 45, 82, .06); }
+.wordmark { font: 800 34px/1 var(--head); color: var(--primary); letter-spacing: -.01em; direction: ltr; text-decoration: none; display: flex; align-items: center; gap: 2px; }
+.wordmark span { background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%, var(--orange-lo)); color: var(--ink); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45);
+  border-radius: 12px; padding: 2px 9px 0; margin-inline-start: 3px; transform: rotate(-6deg); display: inline-block; }
+/* top bar (final): the X is written like "Gen" (same blue, no outline) inside the orange box. The footer keeps a navy X. */
+.p-nav .wordmark span { color: var(--primary); }
+.p-nav .acts { margin-inline-start: auto; display: flex; gap: 10px; }
+.p-nav .btn { padding: 9px 20px; font-size: 15.5px; }
+
+/* hero + decorations (same as the home page) */
+.reg { position: relative; padding: 34px 0 110px; }
+.reg-head { position: relative; z-index: 1; text-align: center; display: grid; justify-items: center; gap: 12px; max-width: 760px; margin: 0 auto; }
+.badge { display: inline-flex; gap: 8px; align-items: center; background: #fff; border-radius: 999px; padding: 6px 16px; font: 700 14.5px "Cairo"; color: var(--ink); box-shadow: 0 4px 0 rgba(0, 0, 0, .05); }
+.reg-head h1 { font-size: clamp(38px, 4.8vw, 58px); font-weight: 800; }
+.reg-head h1 em { font-style: normal; color: var(--primary); position: relative; display: inline-block; isolation: isolate; }
+.reg-head h1 em::after { content: ""; position: absolute; inset-inline: -4px; bottom: .12em; height: .32em; border-radius: 10px; z-index: -1; transform: rotate(-1.5deg);
+  background: linear-gradient(90deg, var(--orange-hi), var(--orange)); box-shadow: 0 0 16px var(--glow); }
+.reg-head .lead { font-size: 18.5px; }
+.cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .85; }
+.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+.cloud.k1 { width: 120px; height: 36px; top: 40px; left: 10%; animation: drift 18s linear infinite alternate; }
+.cloud.k1::before { width: 50px; height: 50px; top: -26px; left: 18px; } .cloud.k1::after { width: 38px; height: 38px; top: -16px; left: 58px; }
+.cloud.k2 { width: 90px; height: 28px; top: 46%; right: 3%; animation: drift 22s linear infinite alternate-reverse; }
+.cloud.k2::before { width: 40px; height: 40px; top: -20px; left: 14px; } .cloud.k2::after { width: 30px; height: 30px; top: -12px; left: 46px; }
+@keyframes drift { to { transform: translateX(40px); } }
+.sun-deco { position: absolute; top: 4px; left: 1.5%; width: 150px; height: 150px; z-index: 0; }
+.sun-deco svg { overflow: visible; filter: drop-shadow(0 0 16px var(--glow)); }
+.sun-deco .rays { fill: var(--orange); transform-origin: 70px 70px; animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.star { position: absolute; width: 26px; height: 26px; color: var(--orange); filter: drop-shadow(0 0 5px var(--glow)); animation: twinkle 3s ease-in-out infinite; }
+.star svg { width: 100%; height: 100%; }
+.star.s1 { top: 14%; right: 14%; } .star.s2 { top: 58%; left: 4%; animation-delay: 1s; width: 20px; height: 20px; } .star.s3 { top: 30%; right: 6%; animation-delay: 2s; width: 18px; height: 18px; }
+@keyframes twinkle { 50% { transform: scale(.7) rotate(20deg); opacity: .6; } }
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; width: 100%; }
+.wave path { fill: var(--bg2); }
+
+/* the card */
+.reg-card { position: relative; z-index: 1; max-width: 880px; margin: 104px auto 0; background: #fff; border-radius: 32px; padding: 22px 34px 32px;
+  box-shadow: 0 10px 0 rgba(14, 45, 82, .06), 0 24px 50px rgba(14, 45, 82, .12); }
+.reg-card.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+/* mascot «جينو X» */
+.mascot { position: absolute; top: -82px; left: 26px; width: 100px; z-index: 2; }
+.mascot svg { width: 100px; height: auto; overflow: visible; }
+.mascot.yay svg { animation: hop .55s ease-in-out 3; }
+@keyframes hop { 50% { transform: translateY(-16px) rotate(-6deg); } }
+.m-body { fill: var(--mascot); } .m-face { fill: #fff; } .m-eye { fill: #16202b; } .m-cheek { fill: var(--orange-hi); } .m-ant { fill: var(--primary); } .m-arm { fill: var(--mascot); }
+.m-eyes { transform-origin: 60px 52px; animation: blink 4s infinite; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.m-wave { transform-origin: 98px 84px; animation: wave 1.6s ease-in-out infinite; }
+@keyframes wave { 50% { transform: rotate(-24deg); } }
+.bubble { position: absolute; top: 4px; left: 108px; background: #fff; color: var(--ink); font: 800 15.5px/1.5 "Cairo"; padding: 8px 16px; border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(14, 45, 82, .12); white-space: nowrap; }
+.bubble::after { content: ""; position: absolute; left: -8px; top: 14px; border: 8px solid transparent; border-right-color: #fff; border-left: 0; }
+.bubble.pop { animation: pop .35s ease; }
+@keyframes pop { 0% { transform: scale(.85); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+/* progress: the robot drives along a line from station to station */
+.prog { width: 100%; height: auto; overflow: visible; margin-top: 8px; }
+.pline { fill: none; stroke: #16202b; stroke-width: 12; stroke-linecap: round; }
+.st .disc { fill: #fff; stroke: #16202b; stroke-width: 5; transition: fill .3s; }
+.st .num { font: 800 21px "Cairo"; fill: var(--ink); text-anchor: middle; }
+.st .halo { fill: var(--orange); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.st.on .halo { opacity: .35; animation: halo 1.6s ease-in-out infinite; }
+@keyframes halo { 50% { transform: scale(1.25); opacity: .15; } }
+.st.done .disc { fill: var(--sun); }
+.rb-wheel { fill: #16202b; } .rb-body { fill: var(--robot); } .rb-sensor { fill: var(--orange); } .rb-eye { fill: #fff; }
+.plabels { list-style: none; margin: 2px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font: 700 14.5px/24px "Cairo"; color: var(--muted); }
+.plabels li.on { color: var(--ink); font-weight: 800; }
+.plabels li.done { color: var(--primary); }
+.plabels li.done::before { content: "✓ "; }
+
+/* steps */
+form { margin-top: 22px; }
+.step { border: 0; margin: 0; padding: 0; min-width: 0; animation: stepIn .4s ease both; }
+@keyframes stepIn { from { opacity: 0; transform: translateY(14px); } }
+.step legend { padding: 0; display: flex; gap: 12px; align-items: center; font: 800 27px/1.3 var(--head); color: var(--ink); }
+.step legend .ln { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 20px/1 "Cairo";
+  background: linear-gradient(180deg, var(--orange-hi), var(--orange)); color: var(--ink); box-shadow: 0 0 14px var(--glow); }
+.step .sub { margin: 4px 0 20px; font-size: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+.f { display: grid; gap: 7px; align-content: start; }
+.f.full { grid-column: 1 / -1; }
+.f > label, .lbl { font: 700 16px "Cairo"; color: var(--ink); }
+.opt { font: 600 13.5px "Cairo"; color: var(--muted); }
+.fi { position: relative; }
+.fi .ico { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; line-height: 1; pointer-events: none; }
+.f input[type=text], .f input[type=tel], .f input[type=email], .f input[type=date], .f select, .f textarea {
+  width: 100%; min-height: 56px; font: 600 17px "Cairo"; color: var(--ink); background: var(--field); border: 2.5px solid var(--line); border-radius: 16px; padding: 10px 16px;
+  transition: border-color .15s, box-shadow .15s, background .15s; }
+.f .fi input, .f .fi select { padding-right: 50px; }
+.f input[dir=ltr] { text-align: right; }
+.f input::placeholder, .f textarea::placeholder { color: #8A99AD; font-weight: 600; }
+.f select { appearance: none; cursor: pointer;
+  background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E2D52' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 16px center / 18px; padding-left: 44px; }
+.f textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
+.f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--primary); background-color: #fff; box-shadow: 0 0 0 5px rgba(23, 105, 201, .18); }
+.f input[aria-invalid=true], .f select[aria-invalid=true], .f textarea[aria-invalid=true] { border-color: #D93025; background-color: #FFF6F5; }
+.err { color: var(--bad); font: 700 14px/1.5 "Cairo"; }
+.err:empty { display: none; }
+.agechip { justify-self: start; background: var(--c2); color: var(--ink); font: 700 14.5px/1.5 "Cairo"; padding: 5px 14px; border-radius: 14px; animation: pop .35s ease; }
+
+/* chip radios */
+.chips-r { display: flex; flex-wrap: wrap; gap: 10px; border-radius: 18px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 20px; border-radius: 999px; background: var(--field); border: 2.5px solid var(--line);
+  font: 700 16px "Cairo"; color: var(--ink); transition: border-color .15s, background .15s, color .15s; }
+.chip:hover span { border-color: var(--primary); }
+.chip input:checked + span { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 5px 0 rgba(14, 45, 82, .18); animation: pop .3s ease; }
+.chip input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.chips-r[aria-invalid=true] .chip span { border-color: #D93025; }
+
+/* course cards */
+.courses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.course { position: relative; cursor: pointer; display: block; }
+.course input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 2; }
+.course .cc { height: 100%; border: 3px solid #DCE8F5; border-radius: 22px; overflow: hidden; background: #fff; display: grid; grid-template-rows: auto 1fr;
+  transition: transform .15s, border-color .15s, box-shadow .15s; }
+.course:hover .cc { transform: translateY(-3px); }
+.course .art { height: 100px; display: grid; place-items: center; position: relative; color: var(--ink); }
+.course .art svg { width: 60px; height: 60px; }
+.course:nth-child(1) .art { background: var(--c1); } .course:nth-child(2) .art { background: var(--c2); } .course:nth-child(3) .art { background: var(--c3); }
+.course .age { position: absolute; top: 10px; right: 10px; background: linear-gradient(180deg, var(--orange-hi), var(--orange)); color: var(--ink); font: 800 12.5px "Cairo"; padding: 2px 10px; border-radius: 999px; }
+.course .fit { position: absolute; bottom: 8px; right: 10px; background: #fff; color: var(--ink); font: 800 12.5px "Cairo"; padding: 1px 10px; border-radius: 999px; display: none; }
+.course.fits .fit { display: inline-block; animation: pop .35s ease; }
+.course .tick { position: absolute; top: 10px; left: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center;
+  font: 900 16px/1 "Cairo"; transform: scale(0); transition: transform .2s; }
+.course .tx { padding: 12px 16px 16px; }
+.course h4 { font-size: 18px; }
+.course p { font-size: 14.5px; line-height: 1.6; margin-top: 4px; }
+.course input:checked + .cc { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 8px 0 rgba(23, 105, 201, .2); }
+.course input:checked + .cc .tick { transform: scale(1); }
+.course input:focus-visible + .cc { outline: 3px solid var(--ink); outline-offset: 3px; }
+.courses[aria-invalid=true] .cc { border-color: #F2A7A2; }
+
+/* checkboxes */
+.check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; font: 600 16px/1.6 "Cairo"; color: var(--ink); }
+.check input { appearance: none; flex: none; width: 26px; height: 26px; margin: 1px 0 0; border: 2.5px solid #9DB8D6; border-radius: 8px; background: #fff; display: grid; place-items: center; cursor: pointer; }
+.check input:checked { background: var(--primary); border-color: var(--primary); }
+.check input:checked::after { content: "✓"; color: #fff; font: 900 16px/1 "Cairo"; }
+.check input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.check input[aria-invalid=true] { border-color: #D93025; }
+.notify { display: grid; gap: 10px; margin-top: 18px; }
+.notify .lbl { margin-bottom: 0; }
+.consent { background: var(--bg); border-radius: 18px; padding: 14px 16px; }
+.hp { display: none; }
+
+.actions { display: flex; align-items: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+.actions .fwd { margin-inline-start: auto; }
+.send-err { margin-top: 14px; text-align: center; }
+/* WhatsApp backup, shown only when the Google Sheet can't be reached */
+.wa-fallback { margin-top: 18px; background: #EAF8F0; border-radius: 18px; padding: 16px 18px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.wa-fallback p { font: 700 15.5px/1.6 "Cairo"; color: var(--ink); }
+.b-wa { background: #0E7C4A; color: #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, .14); }
+.b-wa svg { width: 22px; height: 22px; }
+
+/* success */
+.ok-panel { text-align: center; padding: 18px 0 6px; animation: stepIn .5s ease both; outline: none; }
+.trophy { width: 120px; height: 120px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; font-size: 60px;
+  background: radial-gradient(circle at 38% 32%, #FFE066, var(--orange-hi) 50%, var(--orange)); box-shadow: 0 0 34px var(--glow); animation: hop .6s ease-in-out 2; }
+.ok-panel h2 { font-size: clamp(30px, 3.6vw, 40px); }
+.ok-panel p { margin: 10px auto 24px; max-width: 46ch; font-size: 17.5px; }
+.ok-panel .acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 100; }
+.confetti i { position: absolute; top: -24px; width: 10px; height: 16px; border-radius: 3px; animation: fall var(--d) cubic-bezier(.25, .6, .45, 1) var(--delay) forwards; }
+@keyframes fall { to { transform: translate(var(--x), 110vh) rotate(var(--r)); } }
+
+.p-foot { background: var(--ink); color: rgba(255, 255, 255, .8); padding: 26px 0; font-size: 14px; }
+.p-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.p-foot .wordmark { color: #fff; font-size: 28px; }
+
+@media (max-width: 760px) {
+  .reg { padding-bottom: 90px; }
+  .sun-deco { width: 96px; height: 96px; }
+  .reg-card { padding: 18px 18px 24px; border-radius: 26px; margin-top: 96px; }
+  .mascot { width: 84px; left: 12px; top: -72px; } .mascot svg { width: 84px; }
+  .bubble { left: 92px; font-size: 14.5px; }
+  .grid, .courses { grid-template-columns: 1fr; }
+  .course .art { height: 84px; }
+  .course .art svg { width: 46px; height: 46px; }
+  .plabels { font-size: 12.5px; }
+  .step legend { font-size: 23px; }
+  .actions .btn.big { flex: 1; padding-inline: 16px; white-space: nowrap; }
+  .b-wa.big { padding-inline: 18px; font-size: 16.5px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .star, .m-eyes, .m-wave, .sun-deco .rays, .st.on .halo, .trophy, .mascot.yay svg { animation: none; }
+  .step, .ok-panel, .bubble.pop, .chip input:checked + span, .agechip, .course.fits .fit, .reg-card.shake { animation: none; }
+  .btn, .course .cc, .course .tick { transition: none; }
+}
+</style>
+</head>
+<body class="site">
+
+<div class="demo-bar" id="demoBar" hidden>نسخة عرض: اللي بتكتبه هنا مش بيتبعت لحد.</div>
+
+<div class="p-nav-shell">
+  <div class="wrap">
+    <nav class="p-nav" aria-label="القائمة">
+      <a class="wordmark" data-home href="index.html" aria-label="GenX: الرئيسية">Gen<span>X</span></a>
+      <div class="acts"><a class="btn b-ghost" data-home href="index.html">رجوع للرئيسية</a></div>
+    </nav>
+  </div>
+</div>
+
+<main class="reg">
+  <span class="cloud k1"></span><span class="cloud k2"></span>
+  <div class="sun-deco" aria-hidden="true">
+    <svg viewBox="0 0 140 140">
+      <defs>
+        <radialGradient id="sunGlow"><stop offset=".45" stop-color="#FF9500" stop-opacity=".5"/><stop offset="1" stop-color="#FF9500" stop-opacity="0"/></radialGradient>
+        <radialGradient id="sunCore" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#FFE066"/><stop offset=".5" stop-color="#FFB72E"/><stop offset="1" stop-color="#FF9500"/></radialGradient>
+      </defs>
+      <circle cx="70" cy="70" r="70" fill="url(#sunGlow)"/>
+      <g class="rays"><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(0 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(30 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(60 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(90 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(120 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(150 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(180 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(210 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(240 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(270 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(300 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(330 70 70)"/></g>
+      <circle cx="70" cy="70" r="30" fill="url(#sunCore)"/>
+      <circle cx="61" cy="66" r="3.2" fill="#0E2D52"/><circle cx="79" cy="66" r="3.2" fill="#0E2D52"/>
+      <path d="M60 77 q10 9 20 0" stroke="#0E2D52" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="55" cy="74" r="3.5" fill="#FF8F3F" opacity=".55"/><circle cx="85" cy="74" r="3.5" fill="#FF8F3F" opacity=".55"/>
+    </svg>
+  </div>
+  <span class="star s1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.7 2 7.2L12 17l-6.2 4.2 2-7.2L2 9.3l7.4-.4z"/></svg></span>
+  <span class="star s2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.7 2 7.2L12 17l-6.2 4.2 2-7.2L2 9.3l7.4-.4z"/></svg></span>
+  <span class="star s3" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.7 2 7.2L12 17l-6.2 4.2 2-7.2L2 9.3l7.4-.4z"/></svg></span>
+
+  <div class="wrap">
+    <div class="reg-head">
+      <span class="badge">🏆 برنامج تأهيل لأولمبياد MRC الدولي في كريت</span>
+      <h1>سجّل <em>المبرمج</em> الصغير</h1>
+      <p class="lead">3 خطوات بس، وبعدها هنتواصل معاكم.</p>
+    </div>
+
+    <div class="reg-card" id="card">
+      <div class="mascot" id="mascot" aria-hidden="true">
+        <svg viewBox="0 0 130 130">
+          <rect class="m-ant" x="57" y="2" width="6" height="16" rx="3"/><circle class="m-ant" cx="60" cy="4" r="6"/>
+          <rect class="m-body" x="18" y="16" width="84" height="70" rx="26"/>
+          <rect class="m-face" x="28" y="28" width="64" height="44" rx="18"/>
+          <g class="m-eyes"><circle class="m-eye" cx="47" cy="50" r="7"/><circle class="m-eye" cx="73" cy="50" r="7"/>
+            <circle cx="49" cy="47" r="2.2" fill="#fff"/><circle cx="75" cy="47" r="2.2" fill="#fff"/></g>
+          <circle class="m-cheek" cx="36" cy="62" r="5"/><circle class="m-cheek" cx="84" cy="62" r="5"/>
+          <path d="M52 62 q8 7 16 0" stroke="#16202b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect class="m-body" x="30" y="84" width="60" height="30" rx="12"/>
+          <rect class="m-arm m-wave" x="96" y="56" width="14" height="32" rx="7"/>
+        </svg>
+        <span class="bubble" id="bubble">أنا جينو <bdi dir="ltr">X</bdi>! يلا نسجّل 👋</span>
+      </div>
+
+      <svg class="prog" viewBox="0 0 600 84" aria-hidden="true">
+        <path id="pLine" class="pline" d="M585 42 C 520 14, 470 68, 400 42 S 290 16, 225 42 S 120 68, 15 42"/>
+        <g class="st" data-i="0"><circle class="halo" r="27"/><circle class="disc" r="18"/><text class="num" y="7">1</text></g>
+        <g class="st" data-i="1"><circle class="halo" r="27"/><circle class="disc" r="18"/><text class="num" y="7">2</text></g>
+        <g class="st" data-i="2"><circle class="halo" r="27"/><circle class="disc" r="18"/><text class="num" y="7">3</text></g>
+        <g class="st" data-i="3"><circle class="halo" r="27"/><circle class="disc" r="18"/>
+          <g transform="translate(-9 -10)"><rect width="18" height="20" fill="#fff"/>
+            <rect width="6" height="5" fill="#16202b"/><rect x="12" width="6" height="5" fill="#16202b"/><rect x="6" y="5" width="6" height="5" fill="#16202b"/>
+            <rect y="10" width="6" height="5" fill="#16202b"/><rect x="12" y="10" width="6" height="5" fill="#16202b"/><rect x="6" y="15" width="6" height="5" fill="#16202b"/></g></g>
+        <g id="pRobot">
+          <rect class="rb-wheel" x="-20" y="-25" width="20" height="8" rx="3"/><rect class="rb-wheel" x="-20" y="17" width="20" height="8" rx="3"/>
+          <rect class="rb-body" x="-26" y="-19" width="46" height="38" rx="12"/>
+          <rect class="rb-sensor" x="18" y="-13" width="9" height="26" rx="3"/>
+          <circle class="rb-eye" cx="-8" cy="-7" r="5"/><circle class="rb-eye" cx="-8" cy="7" r="5"/>
+          <circle cx="-6" cy="-7" r="2.2" fill="#16202b"/><circle cx="-6" cy="7" r="2.2" fill="#16202b"/>
+        </g>
+      </svg>
+      <ol class="plabels" aria-hidden="true"><li>المبرمج</li><li>ولي الأمر</li><li>الكورس</li><li>تم! 🏆</li></ol>
+      <p class="sr-only" id="stepAnn" aria-live="polite"></p>
+
+      <form id="reg" novalidate>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <!-- step 1: the student -->
+        <fieldset class="step">
+          <legend><span class="ln">1</span>بيانات المبرمج الصغير</legend>
+          <p class="sub">الطالب اللي هيحضر الكورس.</p>
+          <div class="grid">
+            <div class="f full"><label for="student">اسم الطالب بالكامل</label>
+              <div class="fi"><span class="ico" aria-hidden="true">🧒</span><input id="student" name="student" type="text" autocomplete="off" placeholder="مثلًا: يوسف أحمد محمد" aria-describedby="err-student"></div>
+              <p class="err" id="err-student"></p></div>
+            <div class="f"><label for="birth">تاريخ الميلاد</label>
+              <div class="fi"><span class="ico" aria-hidden="true">🎂</span><input id="birth" name="birth" type="date" min="2000-01-01" aria-describedby="ageChip err-birth"></div>
+              <p class="agechip" id="ageChip" hidden></p>
+              <p class="err" id="err-birth"></p></div>
+            <div class="f"><span class="lbl" id="l-gender">ولد ولا بنت؟</span>
+              <div class="chips-r" id="g-gender" role="radiogroup" aria-labelledby="l-gender" aria-describedby="err-gender">
+                <label class="chip"><input type="radio" name="gender" value="ولد"><span>👦 ولد</span></label>
+                <label class="chip"><input type="radio" name="gender" value="بنت"><span>👧 بنت</span></label>
+              </div>
+              <p class="err" id="err-gender"></p></div>
+            <div class="f"><label for="grade">السنة الدراسية</label>
+              <div class="fi"><span class="ico" aria-hidden="true">📚</span><select id="grade" name="grade" aria-describedby="err-grade">
+                <option value="">اختار…</option>
+                <option>رابعة ابتدائي</option><option>خامسة ابتدائي</option><option>سادسة ابتدائي</option>
+                <option>أولى إعدادي</option><option>تانية إعدادي</option><option>تالتة إعدادي</option>
+                <option>أولى ثانوي</option><option>تانية ثانوي</option><option>تالتة ثانوي</option>
+                <option>غير كده</option></select></div>
+              <p class="err" id="err-grade"></p></div>
+            <div class="f"><label for="school">اسم المدرسة <span class="opt">(اختياري)</span></label>
+              <div class="fi"><span class="ico" aria-hidden="true">🏫</span><input id="school" name="school" type="text" autocomplete="off"></div></div>
+          </div>
+        </fieldset>
+
+        <!-- step 2: the parent -->
+        <fieldset class="step" hidden>
+          <legend><span class="ln">2</span>بيانات ولي الأمر</legend>
+          <p class="sub">علشان نكلمكم ونأكد التسجيل.</p>
+          <div class="grid">
+            <div class="f"><label for="parent">اسم ولي الأمر</label>
+              <div class="fi"><span class="ico" aria-hidden="true">👤</span><input id="parent" name="parent" type="text" autocomplete="name" aria-describedby="err-parent"></div>
+              <p class="err" id="err-parent"></p></div>
+            <div class="f"><span class="lbl" id="l-relation">صلة القرابة <span class="opt">(اختياري)</span></span>
+              <div class="chips-r" role="radiogroup" aria-labelledby="l-relation">
+                <label class="chip"><input type="radio" name="relation" value="أب"><span>👨 أب</span></label>
+                <label class="chip"><input type="radio" name="relation" value="أم"><span>👩 أم</span></label>
+                <label class="chip"><input type="radio" name="relation" value="حد تاني"><span>حد تاني</span></label>
+              </div></div>
+            <div class="f"><label for="phone">رقم الموبايل</label>
+              <div class="fi"><span class="ico" aria-hidden="true">📱</span><input id="phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx" aria-describedby="err-phone"></div>
+              <p class="err" id="err-phone"></p>
+              <label class="check"><input type="checkbox" name="wa_same" id="wa_same" checked>الرقم ده عليه واتساب</label></div>
+            <div class="f" id="waBox" hidden><label for="whatsapp">رقم الواتساب</label>
+              <div class="fi"><span class="ico" aria-hidden="true">💬</span><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" aria-describedby="err-whatsapp"></div>
+              <p class="err" id="err-whatsapp"></p></div>
+            <div class="f"><label for="email">الإيميل <span class="opt">(اختياري)</span></label>
+              <div class="fi"><span class="ico" aria-hidden="true">✉️</span><input id="email" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" aria-describedby="err-email"></div>
+              <p class="err" id="err-email"></p></div>
+            <div class="f"><label for="gov">المحافظة</label>
+              <div class="fi"><span class="ico" aria-hidden="true">📍</span><select id="gov" name="gov" aria-describedby="err-gov">
+                <option value="">اختار…</option>
+                <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option><option>الشرقية</option><option>الدقهلية</option>
+                <option>الغربية</option><option>المنوفية</option><option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option>
+                <option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option>
+                <option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option><option>البحر الأحمر</option><option>الوادي الجديد</option>
+                <option>مطروح</option><option>شمال سيناء</option><option>جنوب سيناء</option><option>برّه مصر</option></select></div>
+              <p class="err" id="err-gov"></p></div>
+          </div>
+        </fieldset>
+
+        <!-- step 3: the course -->
+        <fieldset class="step" hidden>
+          <legend><span class="ln">3</span>اختار الكورس</legend>
+          <p class="sub">مش متأكد؟ اختار «ساعدونا نختار» وإحنا هنرشّح الأنسب.</p>
+          <div class="grid">
+            <div class="f full"><span class="sr-only" id="l-course">الكورس</span>
+              <div class="courses" id="g-course" role="radiogroup" aria-labelledby="l-course" aria-describedby="err-course">
+                <label class="course" data-course="basic"><input type="radio" name="course" value="basic">
+                  <div class="cc"><div class="art"><span class="age">10–12 سنة</span><span class="fit">⭐ مناسب لسنه</span><span class="tick">✓</span>
+                    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="32" width="64" height="44" rx="14"/><circle cx="38" cy="54" r="5" fill="currentColor"/><circle cx="62" cy="54" r="5" fill="currentColor"/><path d="M50 32V18M44 18h12M10 50v10M90 50v10"/></svg></div>
+                    <div class="tx"><h4>متابعة الخط · <bdi>Basic</bdi></h4><p>يبني روبوت من طقم تعليمي ويبرمجه بالبلوكات.</p></div></div></label>
+                <label class="course" data-course="advanced"><input type="radio" name="course" value="advanced">
+                  <div class="cc"><div class="art"><span class="age">12–18 سنة</span><span class="fit">⭐ مناسب لسنه</span><span class="tick">✓</span>
+                    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="28" y="28" width="44" height="44" rx="8"/><rect x="40" y="40" width="20" height="20" rx="4" fill="currentColor" opacity=".35"/><path d="M40 28V16M50 28V16M60 28V16M40 84V72M50 84V72M60 84V72M28 40H16M28 50H16M28 60H16M84 40H72M84 50H72M84 60H72"/></svg></div>
+                    <div class="tx"><h4>متابعة الخط · <bdi>Advanced</bdi></h4><p>يجمّع الروبوت بـ <bdi>Arduino</bdi> ويكتب الكود بنفسه.</p></div></div></label>
+                <label class="course" data-course="unsure"><input type="radio" name="course" value="unsure">
+                  <div class="cc"><div class="art"><span class="tick">✓</span>
+                    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 38a14 14 0 1 1 20 12.6c-4 2-6 5-6 9.4v4"/><circle cx="50" cy="76" r="3.5" fill="currentColor"/></svg></div>
+                    <div class="tx"><h4>ساعدونا نختار</h4><p>هنتواصل معاكم ونرشّح الكورس الأنسب لسنه وخبرته.</p></div></div></label>
+              </div>
+              <p class="err" id="err-course"></p>
+              <div class="notify"><span class="lbl">بلّغوني لما التراكات دي تبدأ <span class="opt">(اختياري)</span></span>
+                <label class="check"><input type="checkbox" name="sumo_notify">🥊 سومو الروبوتات</label>
+                <label class="check"><input type="checkbox" name="geo_notify">⛏️ الجيولوجيا</label>
+                <label class="check"><input type="checkbox" name="ai_notify">🤖 الذكاء الاصطناعي</label></div></div>
+
+            <div class="f"><span class="lbl" id="l-exp">جرّب روبوتات أو برمجة قبل كده؟ <span class="opt">(اختياري)</span></span>
+              <div class="chips-r" role="radiogroup" aria-labelledby="l-exp">
+                <label class="chip"><input type="radio" name="exp" value="أول مرة"><span>🌱 أول مرة</span></label>
+                <label class="chip"><input type="radio" name="exp" value="جرّب حاجات بسيطة"><span>🔧 حاجات بسيطة</span></label>
+                <label class="chip"><input type="radio" name="exp" value="عنده خبرة"><span>🚀 عنده خبرة</span></label>
+              </div></div>
+            <div class="f"><span class="lbl" id="l-mrc">حابب يشارك في تصفيات أولمبياد <bdi>MRC</bdi>؟ <span class="opt">(اختياري)</span></span>
+              <div class="chips-r" role="radiogroup" aria-labelledby="l-mrc">
+                <label class="chip"><input type="radio" name="mrc" value="أيوه"><span>🏆 أيوه</span></label>
+                <label class="chip"><input type="radio" name="mrc" value="لسه مش عارفين"><span>🤔 لسه مش عارفين</span></label>
+              </div></div>
+            <div class="f"><label for="source">عرفتونا منين؟ <span class="opt">(اختياري)</span></label>
+              <div class="fi"><span class="ico" aria-hidden="true">📣</span><select id="source" name="source">
+                <option value="">اختار…</option>
+                <option>فيسبوك</option><option>إنستجرام</option><option>تيك توك</option><option>جوجل</option>
+                <option>صاحب أو قريب</option><option>المدرسة</option><option>غير كده</option></select></div></div>
+            <div class="f"><label for="notes">حابب تقول لنا حاجة؟ <span class="opt">(اختياري)</span></label>
+              <textarea id="notes" name="notes" rows="3"></textarea></div>
+            <div class="f full"><label class="check consent"><input type="checkbox" name="consent" id="consent" aria-describedby="err-consent">أنا ولي الأمر، وموافق إن GenX تتواصل معايا بخصوص التسجيل.</label>
+              <p class="err" id="err-consent"></p></div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="btn b-ghost" id="back" hidden>→ رجوع</button>
+          <button type="button" class="btn b-primary big fwd" id="next">التالي ←</button>
+          <button type="submit" class="btn b-sun big fwd" id="send" hidden>ابعت التسجيل 🚀</button>
+        </div>
+        <p class="err send-err" id="sendErr" role="alert"></p>
+        <div class="wa-fallback" id="waFallback" hidden>
+          <p>⚠️ ماقدرناش نبعت التسجيل دلوقتي. ابعته على واتساب بضغطة واحدة، والبيانات مكتوبة جاهزة:</p>
+          <a class="btn b-wa big" id="waLink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>ابعت التسجيل على واتساب</a>
+        </div>
+      </form>
+
+      <div class="ok-panel" id="done" hidden tabindex="-1">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <h2>تم التسجيل! 🎉</h2>
+        <p id="doneMsg"></p>
+        <div class="acts"><a class="btn b-primary" data-home href="index.html">ارجع للرئيسية</a><button class="btn b-ghost" type="button" id="again">سجّل مبرمج تاني</button></div>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 0 360 70 540 40 C 720 10 900 70 1080 40 C 1260 10 1350 30 1440 40 L1440 70 L0 70 Z"/></svg>
+</main>
+
+<footer class="p-foot">
+  <div class="wrap"><span class="wordmark">Gen<span>X</span></span><span>© 2026 GenX</span></div>
+</footer>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+// ===== settings =====
+const CONFIG = {
+  // Google Sheet web-app link (ends with /exec), made from tools/google_sheet.gs.
+  // Every registration becomes a row in that sheet, and the sheet emails a copy (addresses are set inside google_sheet.gs).
+  sheetUrl: "",
+  // GenX WhatsApp number, used only when the sheet can't be reached. International form without "+" or spaces
+  // (country code, then the number without its first 0).
+  whatsapp: "",
+  // With both empty the page runs in demo mode: nothing is sent, and the data is printed in the browser console.
+  // The home page.
+  home: "index.html",
+};
+
+const $ = (s) => document.querySelector(s);
+const form = $("#reg");
+const steps = [...form.querySelectorAll(".step")];
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let cur = 0;
+
+const DEMO = !CONFIG.sheetUrl && !CONFIG.whatsapp;
+if (DEMO) $("#demoBar").hidden = false;
+document.querySelectorAll("[data-home]").forEach((a) => (a.href = CONFIG.home));
+
+// ===== the mascot's speech bubble =====
+const bubble = $("#bubble");
+function say(text) {
+  bubble.textContent = text;
+  bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+}
+const stepTalk = ["يلا نتعرف على المبرمج الصغير! 🤖", "دلوقتي بيانات ولي الأمر 📱", "آخر خطوة! اختار الكورس 🚀"];
+const stepNames = ["بيانات المبرمج الصغير", "بيانات ولي الأمر", "اختار الكورس"];
+
+// ===== helpers =====
+const toLatin = (s) => s.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 1776);
+function normPhone(v) {
+  let s = toLatin(v).replace(/[\s\-().]/g, "");
+  if (s.startsWith("+20")) s = "0" + s.slice(3);
+  else if (s.startsWith("0020")) s = "0" + s.slice(4);
+  else if (/^20\d{10}$/.test(s)) s = "0" + s.slice(2);
+  return s;
+}
+function okPhone(v) {
+  const s = normPhone(v);
+  if (/^01[0125]\d{8}$/.test(s)) return true;
+  return val("gov") === "برّه مصر" && /^\+?\d{8,15}$/.test(s); // families abroad
+}
+function ageOf(iso) {
+  if (!iso) return null;
+  const b = new Date(iso + "T00:00"); if (isNaN(b)) return null;
+  const t = new Date();
+  let a = t.getFullYear() - b.getFullYear();
+  const m = t.getMonth() - b.getMonth();
+  if (m < 0 || (m === 0 && t.getDate() < b.getDate())) a--;
+  return a;
+}
+function val(name) {
+  const el = form.elements[name];
+  if (!el) return "";
+  if (el instanceof RadioNodeList) return el.value;
+  if (el.type === "checkbox") return el.checked;
+  return el.value.trim();
+}
+const firstName = () => val("student").split(/\s+/)[0] || "";
+
+// ===== validation =====
+const phoneMsg = () => (val("gov") === "برّه مصر" ? "اكتب الرقم بكود الدولة" : "الرقم لازم يبدأ بـ 01 ويكون 11 رقم");
+const rules = {
+  student: (v) => (!v ? "اكتب اسم المبرمج الصغير" : v.split(/\s+/).length < 2 ? "اكتب الاسم الأول واسم الأب على الأقل" : ""),
+  birth: (v) => { if (!v) return "اختار تاريخ الميلاد"; const a = ageOf(v); return a === null || a < 4 || a > 25 ? "اتأكد من تاريخ الميلاد" : ""; },
+  gender: (v) => (v ? "" : "اختار ولد ولا بنت"),
+  grade: (v) => (v ? "" : "اختار السنة الدراسية"),
+  parent: (v) => (v ? "" : "اكتب اسم ولي الأمر"),
+  phone: (v) => (!v ? "اكتب رقم الموبايل" : okPhone(v) ? "" : phoneMsg()),
+  whatsapp: (v) => (val("wa_same") ? "" : !v ? "اكتب رقم الواتساب" : okPhone(v) ? "" : phoneMsg()),
+  email: (v) => (!v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "الإيميل شكله مش مظبوط"),
+  gov: (v) => (v ? "" : "اختار المحافظة"),
+  course: (v) => (v ? "" : "اختار كورس، أو «ساعدونا نختار»"),
+  consent: (v) => (v ? "" : "لازم توافق علشان نقدر نتواصل معاكم"),
+};
+const stepFields = [["student", "birth", "gender", "grade"], ["parent", "phone", "whatsapp", "email", "gov"], ["course", "consent"]];
+
+function target(name) { return $("#g-" + name) || form.elements[name]; }
+function setErr(name, msg) {
+  const p = $("#err-" + name);
+  if (p) p.textContent = msg ? "⚠️ " + msg : "";
+  const t = target(name);
+  if (t && t.setAttribute) t.setAttribute("aria-invalid", msg ? "true" : "false");
+}
+function check(name) { const msg = rules[name](val(name)); setErr(name, msg); return !msg; }
+const isBad = (name) => { const t = target(name); return t && t.getAttribute && t.getAttribute("aria-invalid") === "true"; };
+function focusField(name) {
+  const t = target(name);
+  const el = t && t.querySelector ? t.querySelector("input") || t : t;
+  if (el && el.focus) el.focus();
+}
+
+form.addEventListener("focusout", (e) => {
+  const n = e.target.name;
+  if ((n === "phone" || n === "whatsapp") && e.target.value) e.target.value = normPhone(e.target.value); // ٠١٠… → 010…
+  if (rules[n] && e.target.value && e.target.type !== "checkbox" && e.target.type !== "radio") check(n); });
+form.addEventListener("input", (e) => {
+  const n = e.target.name;
+  if (rules[n] && isBad(n)) check(n);
+  if (n === "student" && cur === 0) { clearTimeout(greetT); greetT = setTimeout(greet, 350); }
+});
+form.addEventListener("change", (e) => {
+  const n = e.target.name;
+  if (rules[n] && (e.target.type === "radio" || e.target.type === "checkbox" || e.target.tagName === "SELECT")) check(n);
+  if (n === "birth") { updateAge(); if (e.target.value) check("birth"); }
+  if (n === "wa_same") syncWa();
+  if (n === "gov") { if (isBad("phone")) check("phone"); if (isBad("whatsapp")) check("whatsapp"); }
+  if (n === "course" && e.target.value !== "unsure") say("اختيار حلو! 🤩");
+});
+
+let greetT;
+function greet() { const f = firstName(); say(f ? `أهلًا يا ${f}! 👋` : stepTalk[0]); }
+
+function syncWa() { $("#waBox").hidden = val("wa_same"); if (val("wa_same")) setErr("whatsapp", ""); }
+
+// age chip + which course fits (ages taken from the course cards: Basic 10–12, Advanced 12–18)
+function updateAge() {
+  const a = ageOf(val("birth"));
+  const chip = $("#ageChip");
+  let fit = [];
+  if (a === null || a < 4 || a > 25) { chip.hidden = true; }
+  else {
+    if (a >= 10 && a <= 12) fit.push("basic");
+    if (a >= 12 && a <= 18) fit.push("advanced");
+    const names = { basic: "Basic", advanced: "Advanced" };
+    chip.textContent = `🎂 ${a} سنة · ` + (fit.length ? "الكورس المناسب: " + fit.map((f) => names[f]).join(" أو ") : "الكورسات الحالية للأعمار من 10 إلى 18 سنة");
+    chip.hidden = false;
+  }
+  document.querySelectorAll(".course").forEach((c) => c.classList.toggle("fits", fit.includes(c.dataset.course)));
+}
+
+// ===== the robot on the progress line =====
+const line = $("#pLine"), robot = $("#pRobot");
+const stations = [...document.querySelectorAll(".st")];
+const labels = [...document.querySelectorAll(".plabels li")];
+const total = line.getTotalLength();
+const stopL = [525, 375, 225, 75].map((x) => {
+  let lo = 0, hi = total;
+  for (let k = 0; k < 30; k++) { const mid = (lo + hi) / 2; if (line.getPointAtLength(mid).x > x) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+});
+stopL.forEach((L, i) => { const p = line.getPointAtLength(L); stations[i].setAttribute("transform", `translate(${p.x} ${p.y})`); });
+let rL = stopL[0], raf = 0;
+function put(L) {
+  const p = line.getPointAtLength(L);
+  const a = line.getPointAtLength(Math.max(0, L - 1)), b = line.getPointAtLength(Math.min(total, L + 1));
+  const ang = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+  robot.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${ang}) scale(.8)`);
+}
+function drive(i) {
+  stations.forEach((s, k) => { s.classList.toggle("done", k < i); s.classList.toggle("on", k === i); const t = s.querySelector(".num"); if (t) t.textContent = k < i ? "✓" : k + 1; });
+  labels.forEach((l, k) => { l.classList.toggle("done", k < i); l.classList.toggle("on", k === i); });
+  const from = rL, to = stopL[i];
+  cancelAnimationFrame(raf);
+  if (reduce) { rL = to; put(to); return; }
+  const t0 = performance.now(), dur = 350 + Math.abs(to - from) * 3;
+  const tick = (t) => {
+    const k = Math.min(1, (t - t0) / dur);
+    const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    rL = from + (to - from) * e; put(rL);
+    if (k < 1) raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+
+// ===== steps =====
+const back = $("#back"), next = $("#next"), send = $("#send");
+function go(i, focus = true) {
+  steps[cur].hidden = true; cur = i; steps[cur].hidden = false;
+  back.hidden = cur === 0; next.hidden = cur === steps.length - 1; send.hidden = cur !== steps.length - 1;
+  $("#sendErr").textContent = "";
+  drive(cur);
+  if (cur === 0) greet(); else say(stepTalk[cur]);
+  $("#stepAnn").textContent = `الخطوة ${cur + 1} من 3: ${stepNames[cur]}`;
+  const card = $("#card");
+  if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  if (focus) { const f = steps[cur].querySelector("input:not([type=hidden]), select, textarea"); if (f) f.focus({ preventScroll: true }); }
+}
+function stepOk() {
+  const bad = stepFields[cur].filter((n) => !check(n));
+  if (!bad.length) return true;
+  focusField(bad[0]);
+  say("أوبس! في حاجة ناقصة 👀");
+  const card = $("#card"); card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+  return false;
+}
+next.addEventListener("click", () => { if (stepOk()) go(cur + 1); });
+back.addEventListener("click", () => go(cur - 1));
+
+// ===== sending =====
+const courseNames = { basic: "متابعة الخط · Basic (10–12 سنة)", advanced: "متابعة الخط · Advanced (12–18 سنة)", unsure: "مش متأكدين: ساعدونا نختار" };
+function payload() {
+  const phone = normPhone(val("phone"));
+  const a = ageOf(val("birth"));
+  return {
+    _subject: `تسجيل جديد في GenX: ${val("student")}`,
+    ...(val("email") ? { _replyto: val("email") } : {}),
+    "اسم الطالب": val("student"),
+    "تاريخ الميلاد": val("birth"),
+    "السن": a + " سنة",
+    "ولد ولا بنت": val("gender"),
+    "السنة الدراسية": val("grade"),
+    "المدرسة": val("school") || "—",
+    "اسم ولي الأمر": val("parent"),
+    "صلة القرابة": val("relation") || "—",
+    "الموبايل": phone,
+    "واتساب": val("wa_same") ? phone + " (نفس الرقم)" : normPhone(val("whatsapp")),
+    "الإيميل": val("email") || "—",
+    "المحافظة": val("gov"),
+    "الكورس": courseNames[val("course")],
+    "يتبلّغ بتراك السومو": val("sumo_notify") ? "أيوه" : "لا",
+    "يتبلّغ بتراك الجيولوجيا": val("geo_notify") ? "أيوه" : "لا",
+    "يتبلّغ بكورس الذكاء الاصطناعي": val("ai_notify") ? "أيوه" : "لا",
+    "خبرته": val("exp") || "—",
+    "أولمبياد MRC": val("mrc") || "—",
+    "عرفونا منين": val("source") || "—",
+    "ملاحظات": val("notes") || "—",
+    "وقت التسجيل": new Date().toLocaleString("ar-EG", { timeZone: "Africa/Cairo", dateStyle: "medium", timeStyle: "short" }),
+  };
+}
+// Google Sheet: the body is sent as plain text, so the browser sends it straight away (no extra permission request)
+async function toSheet(data) {
+  if (!CONFIG.sheetUrl) throw new Error("no sheet link yet");
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const res = await fetch(CONFIG.sheetUrl, { method: "POST", body: JSON.stringify(data), signal: ctl.signal });
+    const out = await res.json();
+    if (!out.ok) throw new Error(out.error || "sheet error");
+  } finally {
+    clearTimeout(timer);
+  }
+}
+// WhatsApp backup: the message is written out, the parent only presses send
+function waHref(data) {
+  const lines = ["تسجيل جديد في GenX 🤖"];
+  for (const [k, v] of Object.entries(data)) if (k.charAt(0) !== "_" && v && v !== "—") lines.push(`• ${k}: ${v}`);
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+let pending = null; // name + phone of the registration waiting to go by WhatsApp
+$("#waLink").addEventListener("click", () => { if (pending) setTimeout(() => success(pending.name, pending.phone, "wa"), 400); });
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (cur < steps.length - 1) { if (stepOk()) go(cur + 1); return; }
+  if (!stepOk()) return;
+  const name = val("student"), phone = normPhone(val("phone"));
+  send.disabled = true; back.disabled = true;
+  send.innerHTML = '<span class="spin" aria-hidden="true"></span>بنبعت…';
+  say("ثواني… ببعت التسجيل 📨");
+  $("#sendErr").textContent = ""; $("#waFallback").hidden = true;
+  const data = payload();
+  try {
+    if (form.elements._honey.value) { success(name, phone); return; } // filled by a bot: pretend it worked
+    if (DEMO) { console.table(data); await new Promise((r) => setTimeout(r, 900)); success(name, phone); return; }
+    await toSheet(data);
+    success(name, phone);
+  } catch (err) {
+    console.error("send failed:", err);
+    if (CONFIG.whatsapp) {
+      pending = { name, phone };
+      $("#waLink").href = waHref(data);
+      $("#waFallback").hidden = false;
+      say("ابعتها على واتساب 💬");
+    } else {
+      $("#sendErr").textContent = "⚠️ ماقدرناش نبعت التسجيل. جرّب تاني كمان شوية.";
+      say("أوبس! في مشكلة في الإرسال 😅");
+    }
+  } finally {
+    send.disabled = false; back.disabled = false; send.textContent = "ابعت التسجيل 🚀";
+  }
+});
+
+function success(name, phone, via) {
+  pending = null;
+  form.hidden = true;
+  const done = $("#done"), msg = $("#doneMsg");
+  msg.textContent = "";
+  const ph = document.createElement("bdi"); ph.dir = "ltr"; ph.textContent = phone;
+  if (via === "wa") msg.append(`ابعت رسالة واتساب اللي اتفتحت، وبعدها هنتواصل معاكم على `, ph, " في أقرب وقت.");
+  else msg.append(`استلمنا بيانات ${name}، وهنتواصل معاكم على `, ph, " في أقرب وقت.");
+  if (DEMO) msg.append(" (دي تجربة: التسجيل ماتبعتش لحد.)");
+  done.hidden = false; done.focus({ preventScroll: true });
+  drive(3);
+  say(`مبروك يا ${name.split(/\s+/)[0]}! 🎉`);
+  const m = $("#mascot"); m.classList.remove("yay"); void m.offsetWidth; m.classList.add("yay");
+  $("#stepAnn").textContent = "تم التسجيل";
+  confetti();
+}
+$("#again").addEventListener("click", () => {
+  form.reset();
+  form.querySelectorAll("[aria-invalid]").forEach((el) => el.setAttribute("aria-invalid", "false"));
+  form.querySelectorAll(".err").forEach((p) => (p.textContent = ""));
+  updateAge(); syncWa();
+  $("#done").hidden = true; $("#waFallback").hidden = true; form.hidden = false;
+  go(0);
+});
+
+function confetti() {
+  if (reduce) return;
+  const box = $("#confetti");
+  box.textContent = "";
+  const cols = ["#1769C9", "#FFE27A", "#FF9500", "#6EB8F5", "#FFB72E", "#0E2D52"];
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement("i");
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.background = cols[i % cols.length];
+    s.style.setProperty("--x", Math.random() * 180 - 90 + "px");
+    s.style.setProperty("--r", Math.random() * 900 - 450 + "deg");
+    s.style.setProperty("--d", 2.2 + Math.random() * 1.8 + "s");
+    s.style.setProperty("--delay", Math.random() * 0.6 + "s");
+    if (i % 3 === 0) { s.style.width = s.style.height = "11px"; s.style.borderRadius = "50%"; }
+    box.appendChild(s);
+  }
+  setTimeout(() => (box.textContent = ""), 5200);
+}
+
+// ===== start =====
+// ?course=basic | advanced | sumo | geology | ai  (from the course cards on the home page)
+const want = new URLSearchParams(location.search).get("course");
+if (want === "basic" || want === "advanced") form.querySelector(`input[name=course][value=${want}]`).checked = true;
+const notifyBox = { ai: "ai_notify", sumo: "sumo_notify", geology: "geo_notify" }[want];
+if (notifyBox) form.elements[notifyBox].checked = true;
+$("#birth").max = new Date().toISOString().slice(0, 10);
+syncWa();
+go(0, false);
+</script>
+</body>
+</html>

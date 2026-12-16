@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenX · كورسات روبوتكس للأطفال من 10 إلى 18 سنة</title>
+<link rel="icon" id="fav" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* Option 1 "سما وشمس" (her pick, 2026-12-06) + a light, bright orange touch, in three strengths to compare.
+   Orange is only a fill (sun, highlights, badges) with dark text on it, never text on white: #FFA94D on white is too faint to read. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 17px/1.75 "Cairo", "Segoe UI", Tahoma, sans-serif; color: #2b3340; background: #fff; }
+img, svg { display: block; max-width: 100%; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- option 1 colours + orange ---------- */
+.site { --bg: #E4F3FF; --bg2: #FFF8D6; --sun: #FFE27A; --sky: #BFE3FF; --primary: #1769C9; --onp: #fff; --link: #1769C9; --ink: #0E2D52; --text: #3A4A5C;
+  --accent: #1769C9; --mark: #FFE27A; --promo: #1769C9; --onpromo: #fff; --promo-sub: #D6E9FF; --c1: #CFE9FF; --c2: #FFF0B3; --c3: #DDEBFF;
+  --robot: #1769C9; --sensor: #FFC83D; --mascot: #6EB8F5; --mascot2: #FFE27A; --ramp: #FFD54A;
+  --orange: #FF9500; --orange-hi: #FFB72E; --orange-lo: #FF8000; --glow: rgba(255, 149, 0, .45); --peach: #FFE6CC; }
+.sun-deco, .sunrise { display: none; }
+/* light orange: the sun, the highlight under the big word, the yellow buttons, stars, the robot's sensor, cheeks, trophy */
+.site.o-light { --sensor: var(--orange); --mascot2: var(--orange-hi); --ramp: var(--orange-hi); }
+.o-light .sun-deco { display: block; position: absolute; top: 4px; left: 1.5%; width: 150px; height: 150px; z-index: 0; }
+.o-light .sun-deco svg { overflow: visible; filter: drop-shadow(0 0 16px var(--glow)); }
+.o-light .sun-deco .rays { fill: var(--orange); transform-origin: 70px 70px; animation: spin 40s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.sun-stop-a { stop-color: #FFE066; } .sun-stop-b { stop-color: var(--orange-hi); } .sun-stop-c, .glow-stop { stop-color: var(--orange); }
+.o-light .p-hero .play { z-index: 1; }
+.o-light .p-hero h1 em::after { background: linear-gradient(90deg, var(--orange-hi), var(--orange)); box-shadow: 0 0 16px var(--glow); }
+.o-light .b-sun { background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%, var(--orange-lo)); color: var(--ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .12), 0 10px 26px var(--glow), inset 0 2px 0 rgba(255, 255, 255, .45); }
+.o-light .star { color: var(--orange); filter: drop-shadow(0 0 5px var(--glow)); }
+.o-light .chips li::before { background: var(--orange); box-shadow: 0 0 8px var(--glow); }
+.o-light .levels li:last-child .dot { background: radial-gradient(circle at 35% 30%, var(--orange-hi), var(--orange) 70%); box-shadow: 0 6px 0 rgba(0, 0, 0, .07), 0 0 22px var(--glow); }
+/* version 1: two more solid orange touches */
+.t-plus2 .wordmark span { background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%, var(--orange-lo)); color: var(--ink); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45); }
+.t-plus2 .card .age { background: linear-gradient(180deg, var(--orange-hi), var(--orange)); color: var(--ink); }
+/* version 2: three more on top of version 1 */
+.t-plus5 .pill { background: linear-gradient(180deg, var(--orange-hi), var(--orange)); color: var(--ink); box-shadow: none; }
+.t-plus5 .cd div:first-child { background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%, var(--orange-lo)); border-color: transparent; color: var(--ink); }
+.t-plus5 .ctrl input[type=range] { accent-color: var(--orange-lo); }
+.t-plus5 .pp { background: linear-gradient(180deg, var(--orange-hi), var(--orange)); color: var(--ink); }
+/* top bar wordmark (her final decision, 2026-12-06): the X is written exactly like "Gen" (same blue, no outline) inside the orange box.
+   The footer keeps white "Gen" + the orange box on navy. */
+.w-blue .p-nav .wordmark { color: var(--primary); }
+.w-blue .p-nav .wordmark span { color: var(--primary); }
+
+/* ---------- preview of the site (uses only the variables above) ---------- */
+.site { --head: "Baloo Bhaijaan 2", "Cairo", sans-serif; background: #fff; color: var(--text); overflow: hidden;
+  transition: background .3s; }
+.site h1, .site h2, .site h3 { font-family: var(--head); color: var(--ink); margin: 0; line-height: 1.25; text-wrap: balance; }
+.site p { margin: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 26px; border-radius: 999px; font: 700 17px/1.2 "Cairo"; text-decoration: none; border: 2.5px solid transparent; cursor: pointer; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.btn svg { width: 18px; height: 18px; }
+.b-primary { background: var(--primary); color: var(--onp); box-shadow: 0 6px 0 rgba(0, 0, 0, .14); }
+.b-ghost { background: #fff; color: var(--link); border-color: var(--link); }
+.b-sun { background: var(--sun); color: var(--ink); box-shadow: 0 6px 0 rgba(0, 0, 0, .14); }
+
+.p-promo { background: var(--promo); color: var(--onpromo); position: relative; overflow: hidden; }
+.p-promo::before, .p-promo::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.p-promo::before { width: 220px; height: 220px; left: -60px; top: -120px; }
+.p-promo::after { width: 140px; height: 140px; left: 30%; bottom: -100px; }
+.p-promo .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 18px; flex-wrap: wrap; }
+.p-promo .t1 { font: 700 14px "Cairo"; opacity: .9; }
+.p-promo .t2 { font: 800 clamp(20px, 2.4vw, 28px)/1.35 var(--head); }
+.p-promo .t3 { font-size: 14px; color: var(--promo-sub); }
+.cd { display: flex; gap: 8px; }
+.cd div { width: 60px; text-align: center; padding: 6px 0 4px; border-radius: 14px; background: rgba(255, 255, 255, .16); border: 1.5px solid rgba(255, 255, 255, .28); }
+.cd b { display: block; font: 800 22px/1.1 "Cairo"; font-variant-numeric: tabular-nums; }
+.cd small { font-size: 11.5px; opacity: .9; }
+.p-promo .side { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+.p-nav-shell { background: var(--bg); padding: 14px 0 0; }
+.p-nav { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 24px; padding: 10px 12px 10px 22px; box-shadow: 0 8px 0 rgba(14, 45, 82, .05), 0 10px 30px rgba(14, 45, 82, .06); }
+.wordmark { font: 800 34px/1 var(--head); color: var(--ink); letter-spacing: -.01em; direction: ltr; text-decoration: none; display: flex; align-items: center; gap: 2px; }
+.wordmark span { color: #fff; background: var(--accent); border-radius: 12px; padding: 2px 9px 0; margin-inline-start: 3px; transform: rotate(-6deg); display: inline-block; }
+.p-nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font: 700 16px "Cairo"; color: var(--ink); }
+.p-nav ul a { color: inherit; text-decoration: none; }
+.p-nav .acts { margin-inline-start: auto; display: flex; gap: 10px; }
+.p-nav .btn { padding: 9px 20px; font-size: 15.5px; }
+
+.p-hero { background: var(--bg); position: relative; padding: 36px 0 120px; }
+.p-hero .wrap { position: relative; display: grid; grid-template-columns: 1.02fr 1fr; gap: 44px; align-items: center; }
+.badge { display: inline-flex; gap: 8px; align-items: center; background: #fff; border-radius: 999px; padding: 6px 16px; font: 700 14.5px "Cairo"; color: var(--ink); box-shadow: 0 4px 0 rgba(0, 0, 0, .05); }
+.p-hero h1 { font-size: clamp(40px, 5vw, 64px); font-weight: 800; margin: 18px 0 14px; }
+.p-hero h1 em { font-style: normal; color: var(--accent); position: relative; display: inline-block; isolation: isolate; }
+.p-hero h1 em::after { content: ""; position: absolute; inset-inline: -4px; bottom: .12em; height: .32em; background: var(--mark); border-radius: 10px; z-index: -1; transform: rotate(-1.5deg); }
+.p-hero .lead { font-size: 19px; max-width: 56ch; }
+.p-hero .ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.chips { display: flex; gap: 10px; flex-wrap: wrap; list-style: none; padding: 0; margin: 24px 0 0; }
+.chips li { background: #fff; border-radius: 14px; padding: 6px 14px; font: 700 14.5px "Cairo"; color: var(--ink); display: flex; gap: 8px; align-items: center; }
+.chips li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* decorations */
+.cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .85; }
+.cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+.cloud.k1 { width: 120px; height: 36px; top: 30px; left: 6%; animation: drift 18s linear infinite alternate; }
+.cloud.k1::before { width: 50px; height: 50px; top: -26px; left: 18px; } .cloud.k1::after { width: 38px; height: 38px; top: -16px; left: 58px; }
+.cloud.k2 { width: 90px; height: 28px; top: 58%; right: 3%; animation: drift 22s linear infinite alternate-reverse; }
+.cloud.k2::before { width: 40px; height: 40px; top: -20px; left: 14px; } .cloud.k2::after { width: 30px; height: 30px; top: -12px; left: 46px; }
+@keyframes drift { to { transform: translateX(40px); } }
+.star { position: absolute; width: 26px; height: 26px; color: var(--sun); animation: twinkle 3s ease-in-out infinite; }
+.star svg { width: 100%; height: 100%; }
+.star.s1 { top: 18%; right: 46%; } .star.s2 { bottom: 26%; right: 2%; animation-delay: 1s; width: 20px; height: 20px; } .star.s3 { top: 8%; left: 40%; animation-delay: 2s; width: 18px; height: 18px; }
+@keyframes twinkle { 50% { transform: scale(.7) rotate(20deg); opacity: .6; } }
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 70px; width: 100%; }
+.wave path { fill: var(--bg2); }
+
+/* playground */
+.play { position: relative; background: #fff; border-radius: 30px; padding: 16px 16px 14px; box-shadow: 0 10px 0 rgba(14, 45, 82, .06), 0 24px 50px rgba(14, 45, 82, .12); }
+.play svg.trk { width: 100%; height: auto; border-radius: 20px; background: #fbfcfe; }
+.trk .dots { fill: var(--sky); }
+.trk .line { fill: none; stroke: #16202b; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.trk .ramp-base { fill: var(--ramp); opacity: .85; }
+.trk .ramp-stripe { stroke: rgba(0, 0, 0, .18); stroke-width: 3; }
+.trk .lbl { font: 800 13px "Cairo"; fill: var(--ink); }
+.trk .flag { fill: var(--accent); }
+.rb-body { fill: var(--robot); } .rb-sensor { fill: var(--sensor); } .rb-wheel { fill: #16202b; } .rb-eye { fill: #fff; }
+.ctrl { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; margin-top: 12px; padding: 10px 14px; background: var(--bg); border-radius: 18px; }
+.ctrl .try { font: 800 15px "Cairo"; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+.ctrl input[type=range] { width: 100%; accent-color: var(--primary); }
+.ctrl .lap { font: 700 14px "Cairo"; color: var(--ink); white-space: nowrap; }
+.ctrl .lap b { font-variant-numeric: tabular-nums; }
+.pp { all: unset; cursor: pointer; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--onp); }
+.pp:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pp svg { width: 16px; height: 16px; }
+.speed-msg { margin-top: 10px; min-height: 28px; font: 700 15px/1.5 "Cairo"; color: var(--ink); text-align: center; }
+.mascot { position: absolute; bottom: 64px; left: -84px; width: 112px; z-index: 2; }
+.mascot svg { width: 112px; height: auto; overflow: visible; }
+.m-body { fill: var(--mascot); } .m-face { fill: #fff; } .m-eye { fill: #16202b; } .m-cheek { fill: var(--mascot2); } .m-ant { fill: var(--accent); } .m-arm { fill: var(--mascot); }
+.m-eyes { transform-origin: 60px 52px; animation: blink 4s infinite; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.m-wave { transform-origin: 98px 84px; animation: wave 1.6s ease-in-out infinite; }
+@keyframes wave { 50% { transform: rotate(-24deg); } }
+.bubble { position: absolute; bottom: calc(100% + 12px); left: -4px; line-height: 1.5; text-align: center; background: #fff; color: var(--ink); font: 800 15px "Cairo"; padding: 8px 14px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, .1); white-space: nowrap; }
+.bubble::after { content: ""; position: absolute; left: 18px; bottom: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.new { display: inline-block; background: var(--ink); color: #fff; font: 700 11px "Cairo"; padding: 1px 8px; border-radius: 999px; vertical-align: middle; }
+
+/* courses */
+.p-sec { padding: 70px 0; }
+.p-courses { background: var(--bg2); }
+.sec-head { text-align: center; display: grid; gap: 10px; justify-items: center; margin-bottom: 36px; }
+.pill { font: 800 14px "Cairo"; color: var(--ink); background: #fff; padding: 5px 16px; border-radius: 999px; box-shadow: 0 3px 0 rgba(0, 0, 0, .05); }
+.sec-head h2 { font-size: clamp(30px, 3.4vw, 42px); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card { background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 8px 0 rgba(14, 45, 82, .06); transition: transform .2s; }
+.card:hover { transform: translateY(-6px) rotate(-.6deg); }
+.card .art { height: 150px; display: grid; place-items: center; position: relative; color: var(--ink); }
+.card .art svg { width: 96px; height: 96px; }
+.card:nth-child(1) .art { background: var(--c1); } .card:nth-child(2) .art { background: var(--c2); } .card:nth-child(3) .art { background: var(--c3); }
+.card .age { position: absolute; top: 14px; right: 14px; background: #fff; color: var(--ink); font: 800 13.5px "Cairo"; padding: 4px 12px; border-radius: 999px; }
+.card .body { padding: 20px 22px 24px; display: grid; gap: 8px; }
+.card h3 { font-size: 23px; }
+.card p { font-size: 15.5px; }
+.card .btn { justify-self: start; margin-top: 6px; padding: 9px 20px; font-size: 15.5px; }
+
+.cards.c2 { grid-template-columns: repeat(2, 1fr); }
+.grp { font-size: 22px; margin: 0 0 16px; }
+.cards + .grp { margin-top: 40px; }
+.card .btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.card .btns .btn { margin-top: 0; }
+.games { margin-top: 40px; background: #fff; border-radius: 26px; padding: 26px 28px; box-shadow: 0 8px 0 rgba(14, 45, 82, .06); }
+.games h3 { font-size: 24px; }
+.g-note { font: 600 14.5px "Cairo"; margin: 4px 0 16px !important; }
+.games dl { margin: 0; display: grid; gap: 12px; }
+.games dl > div { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: start; }
+.games dt { font: 800 16px/34px "Cairo"; color: var(--ink); }
+.games dd { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.g { display: inline-block; background: var(--bg); color: var(--ink); font: 700 14.5px/1.5 "Cairo"; padding: 4px 14px; border-radius: 999px; }
+.g.on { background: linear-gradient(180deg, var(--orange-hi), var(--orange)); }
+
+/* levels map */
+.p-levels { background: #fff; }
+.levels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; position: relative; }
+.levels::before { content: ""; position: absolute; top: 34px; inset-inline: 6%; border-top: 4px dashed var(--sky); z-index: 0; }
+.levels li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 8px; text-align: center; }
+.levels .dot { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; font: 800 26px var(--head); color: var(--ink); background: var(--c1); border: 4px solid #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, .07); }
+.levels li:nth-child(even) .dot { background: var(--c2); transform: translateY(14px); }
+.levels li:nth-child(even) span { margin-top: 14px; }
+.levels li:last-child .dot { background: var(--sun); }
+.levels span { font: 700 14px/1.45 "Cairo"; color: var(--ink); }
+
+/* faq + contact */
+.p-faq { background: var(--bg); }
+.faq { max-width: 840px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { background: #fff; border-radius: 20px; box-shadow: 0 6px 0 rgba(14, 45, 82, .05); }
+.faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 15px 20px; font: 800 18px/1.5 "Cairo"; color: var(--ink); border-radius: 20px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; margin-inline-start: auto; flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c1); color: var(--ink); font: 800 22px/1 "Cairo"; }
+.faq details[open] summary::after { content: "−"; background: linear-gradient(180deg, var(--orange-hi), var(--orange)); }
+.faq summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.faq details p { padding: 0 20px 18px; font-size: 16.5px; }
+.ask { max-width: 840px; margin: 28px auto 0; display: flex; align-items: center; gap: 20px; background: var(--bg2); border-radius: 26px; padding: 22px 26px; box-shadow: 0 8px 0 rgba(14, 45, 82, .06); scroll-margin-top: 24px; }
+.ask-ic { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: linear-gradient(180deg, var(--orange-hi), var(--orange)); box-shadow: 0 0 18px var(--glow); }
+.ask-ic svg { width: 32px; height: 32px; }
+.ask h3 { font-size: 24px; }
+.ask p { font-size: 16px; margin-top: 2px; }
+.ask-tx { flex: 1; }
+.ask-acts { margin-inline-start: auto; display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.ask-acts .btn { white-space: nowrap; }
+.b-wa { background: #0E7C4A; color: #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, .14); }
+.wa-num { border-radius: 18px; padding: 8px 18px; gap: 10px; }
+.wa-num svg { width: 26px; height: 26px; flex: none; }
+.wa-num span { display: grid; text-align: start; line-height: 1.3; }
+.wa-num small { font: 600 14px/1.3 "Cairo"; opacity: .92; }
+
+/* cta + footer */
+.p-cta { background: var(--promo); color: var(--onpromo); text-align: center; position: relative; overflow: hidden; }
+.p-cta h2 { color: var(--onpromo); font-size: clamp(30px, 3.4vw, 44px); }
+.p-cta p { color: var(--promo-sub); margin: 10px 0 22px; }
+.p-foot { background: var(--ink); color: rgba(255, 255, 255, .8); padding: 26px 0; font-size: 14px; }
+.p-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.p-foot .wordmark { color: #fff; font-size: 28px; }
+
+
+@media (min-width: 1001px) and (max-width: 1340px) {
+  .p-hero .wrap { padding-left: 84px; } .mascot { left: -78px; }
+}
+@media (max-width: 1000px) {
+  .icons, .cols { grid-template-columns: 1fr; }
+  .p-hero .wrap { grid-template-columns: 1fr; }
+  .play { max-width: 560px; margin: 70px auto 0; }
+  .mascot { left: max(-84px, calc(286px - 50vw)); }
+  .p-nav ul { display: none; }
+  .cards, .cards.c2, .cols { grid-template-columns: 1fr; }
+  .games dl > div { grid-template-columns: 1fr; gap: 6px; } .games dt { line-height: 1.5; }
+  .ask { flex-wrap: wrap; } .ask-tx { flex: 1 1 300px; } .ask-acts { margin-inline-start: 0; }
+  .levels { grid-template-columns: repeat(4, 1fr); row-gap: 30px; }
+  .levels::before { display: none; }
+}
+@media (max-width: 600px) {
+  .o-light .sun-deco { width: 96px; height: 96px; }
+  .p-nav .b-ghost { display: none; }
+  .levels { grid-template-columns: repeat(2, 1fr); }
+  .levels li:nth-child(even) .dot { transform: none; } .levels li:nth-child(even) span { margin-top: 0; }
+  .switch .label { display: none; }
+  .ctrl { grid-template-columns: 1fr auto; } .ctrl input[type=range] { grid-column: 1 / -1; order: 3; } .ctrl .try .new { display: none; }
+  .mascot { bottom: auto; top: -64px; left: 6px; width: 90px; } .mascot svg { width: 90px; } .bubble { bottom: auto; top: 10px; left: 96px; } .bubble br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .star, .m-eyes, .m-wave { animation: none; }
+  .btn, .card, .opt { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<main class="site o-light t-plus2 t-plus5 w-blue" id="site">
+
+  <div class="p-promo" id="crete">
+    <div class="wrap">
+      <div>
+        <div class="t1">★ الطريق إلى كريت 2027</div>
+        <div class="t2">جهّز ابنك لأولمبياد رياضات الروبوت في اليونان</div>
+        <div class="t3">كورس عملي، ثم تصفيات وطنية في مصر، وأفضل الفرق تمثل مصر في كريت</div>
+      </div>
+      <div class="side">
+        <div class="cd" id="cd"><div><b data-u="d">--</b><small>يوم</small></div><div><b data-u="h">--</b><small>ساعة</small></div><div><b data-u="m">--</b><small>دقيقة</small></div><div><b data-u="s">--</b><small>ثانية</small></div></div>
+        <a class="btn b-sun" href="#levels-map">اعرف البرنامج</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-nav-shell">
+    <div class="wrap">
+      <nav class="p-nav" aria-label="قائمة الموقع (معاينة)">
+        <a class="wordmark" href="#" aria-label="GenX">Gen<span>X</span></a>
+        <ul><li><a href="#courses">الكورسات</a></li><li><a href="#levels-map">المراحل</a></li><li><a href="#crete">الطريق إلى كريت</a></li><li><a href="#faq">الأسئلة</a></li></ul>
+        <div class="acts"><a class="btn b-ghost" href="#contact">تواصل معنا</a><a class="btn b-primary" href="register.html">سجّل الآن</a></div>
+      </nav>
+    </div>
+  </div>
+
+  <section class="p-hero">
+    <span class="cloud k1"></span><span class="cloud k2"></span>
+    <div class="sun-deco" aria-hidden="true">
+      <svg viewBox="0 0 140 140">
+        <defs>
+          <radialGradient id="sunGlow"><stop offset=".45" class="glow-stop" stop-opacity=".5"/><stop offset="1" class="glow-stop" stop-opacity="0"/></radialGradient>
+          <radialGradient id="sunCore" cx=".38" cy=".32" r=".8"><stop offset="0" class="sun-stop-a"/><stop offset=".5" class="sun-stop-b"/><stop offset="1" class="sun-stop-c"/></radialGradient>
+        </defs>
+        <circle cx="70" cy="70" r="70" fill="url(#sunGlow)"/>
+        <g class="rays"><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(0 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(30 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(60 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(90 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(120 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(150 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(180 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(210 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(240 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(270 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(300 70 70)"/><rect x="66" y="12" width="8" height="18" rx="4" transform="rotate(330 70 70)"/></g>
+        <circle cx="70" cy="70" r="30" fill="url(#sunCore)"/>
+        <circle cx="61" cy="66" r="3.2" fill="#0E2D52"/><circle cx="79" cy="66" r="3.2" fill="#0E2D52"/>
+        <path d="M60 77 q10 9 20 0" stroke="#0E2D52" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="55" cy="74" r="3.5" fill="#FF8F3F" opacity=".55"/><circle cx="85" cy="74" r="3.5" fill="#FF8F3F" opacity=".55"/>
+      </svg>
+    </div>
+    <span class="star s1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.7 2 7.2L12 17l-6.2 4.2 2-7.2L2 9.3l7.4-.4z"/></svg></span>
+    <span class="star s2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.7 2 7.2L12 17l-6.2 4.2 2-7.2L2 9.3l7.4-.4z"/></svg></span>
+    <span class="star s3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.7 2 7.2L12 17l-6.2 4.2 2-7.2L2 9.3l7.4-.4z"/></svg></span>
+    <div class="wrap">
+      <div>
+        <span class="badge">🏆 برنامج تأهيل لأولمبياد MRC الدولي في كريت</span>
+        <h1>علّم ابنك يبني <em>روبوت</em> ويبرمجه بنفسه</h1>
+        <p class="lead">كورسات عملية في الروبوتكس للأعمار من 10 إلى 18 سنة. ابنك يبني روبوت حقيقي، ويبرمجه، ويتسابق بيه.</p>
+        <div class="ctas"><a class="btn b-primary" href="register.html">سجّل الآن</a><a class="btn b-ghost" href="#courses">شوف الكورسات</a></div>
+        <ul class="chips"><li>8 مراحل عملية</li><li>فرق من 2 إلى 3</li><li>مبتدئ ومتقدم</li></ul>
+      </div>
+
+      <div class="play">
+        <div class="mascot" aria-hidden="true">
+          <svg viewBox="0 0 130 130">
+            <rect class="m-ant" x="57" y="2" width="6" height="16" rx="3"/><circle class="m-ant" cx="60" cy="4" r="6"/>
+            <rect class="m-body" x="18" y="16" width="84" height="70" rx="26"/>
+            <rect class="m-face" x="28" y="28" width="64" height="44" rx="18"/>
+            <g class="m-eyes"><circle class="m-eye" cx="47" cy="50" r="7"/><circle class="m-eye" cx="73" cy="50" r="7"/>
+              <circle cx="49" cy="47" r="2.2" fill="#fff"/><circle cx="75" cy="47" r="2.2" fill="#fff"/></g>
+            <circle class="m-cheek" cx="36" cy="62" r="5"/><circle class="m-cheek" cx="84" cy="62" r="5"/>
+            <path d="M52 62 q8 7 16 0" stroke="#16202b" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <rect class="m-body" x="30" y="84" width="60" height="30" rx="12"/>
+            <rect class="m-arm m-wave" x="96" y="56" width="14" height="32" rx="7"/>
+          </svg>
+          <span class="bubble">أنا جينو <bdi dir="ltr">X</bdi>! <br>يلا نبني روبوت 👋</span>
+        </div>
+
+        <svg class="trk" viewBox="0 0 520 330" role="img" aria-label="روبوت بيمشي على خط أسود وبيطلع على منحدر">
+          <defs><pattern id="pdots" width="20" height="20" patternUnits="userSpaceOnUse"><circle class="dots" cx="2" cy="2" r="1.6"/></pattern></defs>
+          <rect width="520" height="330" fill="url(#pdots)"/>
+          <g id="ramp"></g>
+          <path id="trackPath" class="line" d="M110 268 C52 268 42 186 92 160 C140 136 150 66 246 66 C330 66 326 150 398 148 C470 146 486 232 430 262 C390 284 336 252 280 270 C226 288 168 268 110 268 Z"/>
+          <g transform="translate(196 268)">
+            <rect x="-4" y="-18" width="8" height="36" fill="#fff"/>
+            <rect x="-4" y="-18" width="4" height="6" fill="#16202b"/><rect x="0" y="-12" width="4" height="6" fill="#16202b"/>
+            <rect x="-4" y="-6" width="4" height="6" fill="#16202b"/><rect x="0" y="0" width="4" height="6" fill="#16202b"/>
+            <rect x="-4" y="6" width="4" height="6" fill="#16202b"/><rect x="0" y="12" width="4" height="6" fill="#16202b"/>
+          </g>
+          <g transform="translate(206 214)"><line x1="0" y1="0" x2="0" y2="38" stroke="#5b6573" stroke-width="3"/><path class="flag" d="M0 0 h26 l-6 8 l6 8 h-26 z"/></g>
+          <text class="lbl" x="214" y="306" text-anchor="middle">البداية</text>
+          <g id="robot">
+            <g id="robotInner">
+              <rect class="rb-wheel" x="-20" y="-25" width="20" height="8" rx="3"/><rect class="rb-wheel" x="-20" y="17" width="20" height="8" rx="3"/>
+              <rect class="rb-body" x="-26" y="-19" width="46" height="38" rx="12"/>
+              <rect class="rb-sensor" x="18" y="-13" width="9" height="26" rx="3"/>
+              <circle class="rb-eye" cx="-8" cy="-7" r="5"/><circle class="rb-eye" cx="-8" cy="7" r="5"/>
+              <circle cx="-6" cy="-7" r="2.2" fill="#16202b"/><circle cx="-6" cy="7" r="2.2" fill="#16202b"/>
+            </g>
+          </g>
+        </svg>
+        <div class="ctrl">
+          <span class="try">🎮 جرّب بنفسك</span>
+          <input type="range" id="speed" min="1" max="10" value="5" aria-label="سرعة الروبوت">
+          <span class="lap">زمن اللفة: <b id="lap">--</b> ث</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-top:8px">
+          <button class="pp" id="pp" type="button" aria-label="وقّف الروبوت"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+          <p class="speed-msg" id="msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 180 0 360 70 540 40 C 720 10 900 70 1080 40 C 1260 10 1350 30 1440 40 L1440 70 L0 70 Z"/></svg>
+  </section>
+
+  <section class="p-sec p-courses" id="courses">
+    <div class="wrap">
+      <div class="sec-head"><span class="pill">الكورسات</span><h2>اختار الكورس المناسب لابنك</h2></div>
+      <h3 class="grp">✅ متاح دلوقتي: روبوت متابعة الخط</h3>
+      <div class="cards c2">
+        <article class="card">
+          <div class="art"><span class="age">10–12 سنة</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="32" width="64" height="44" rx="14"/><circle cx="38" cy="54" r="5" fill="currentColor"/><circle cx="62" cy="54" r="5" fill="currentColor"/><path d="M50 32V18M44 18h12M10 50v10M90 50v10"/></svg></div>
+          <div class="body"><h3>روبوت متابعة الخط · Basic</h3><p>يبني روبوت من طقم تعليمي ويبرمجه بالبلوكات.</p><a class="btn b-primary" href="register.html?course=basic">سجّل الآن</a></div>
+        </article>
+        <article class="card">
+          <div class="art"><span class="age">12–18 سنة</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="28" y="28" width="44" height="44" rx="8"/><rect x="40" y="40" width="20" height="20" rx="4" fill="currentColor" opacity=".35"/><path d="M40 28V16M50 28V16M60 28V16M40 84V72M50 84V72M60 84V72M28 40H16M28 50H16M28 60H16M84 40H72M84 50H72M84 60H72"/></svg></div>
+          <div class="body"><h3>روبوت متابعة الخط · Advanced</h3><p>يجمّع الروبوت بـ Arduino ويكتب الكود بنفسه.</p><a class="btn b-primary" href="register.html?course=advanced">سجّل الآن</a></div>
+        </article>
+      </div>
+
+      <h3 class="grp">⏳ تراكات جاية قريب</h3>
+      <div class="cards">
+        <article class="card">
+          <div class="art"><span class="age">قريبًا</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="40"/><rect x="22" y="40" width="20" height="20" rx="4"/><rect x="58" y="40" width="20" height="20" rx="4" fill="currentColor"/><path d="M42 44v12M58 44v12"/></svg></div>
+          <div class="body"><h3>سومو الروبوتات</h3><p>روبوتين في حلبة، واللي يزق التاني برّه يكسب. والروبوت بيلعب لوحده من غير ريموت.</p>
+            <div class="btns"><a class="btn b-primary" href="sumo.html">العب سومو 🎮</a><a class="btn b-ghost" href="register.html?course=sumo">بلّغني لما يبدأ</a></div></div>
+        </article>
+        <article class="card">
+          <div class="art"><span class="age">قريبًا</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 34c13-7 27 7 40 0s27-7 40 0M10 54c13-7 27 7 40 0s27-7 40 0M10 74c13-7 27 7 40 0s27-7 40 0"/><path d="M50 12l9 8-9 9-9-9z" fill="currentColor"/></svg></div>
+          <div class="body"><h3>الجيولوجيا</h3><p>يبحث زي العالِم: يكشف طبقات الأرض، ويتعرّف على المعادن، ويعرف إزاي بيدوّروا على الدهب في باطن الأرض.</p><a class="btn b-ghost" href="register.html?course=geology">بلّغني لما يبدأ</a></div>
+        </article>
+        <article class="card">
+          <div class="art"><span class="age">قريبًا</span>
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 18a12 12 0 0 0-12 12 12 12 0 0 0-8 20 12 12 0 0 0 8 20 12 12 0 0 0 24 4V22a8 8 0 0 0-12-4zM62 18a12 12 0 0 1 12 12 12 12 0 0 1 8 20 12 12 0 0 1-8 20 12 12 0 0 1-24 4"/></svg></div>
+          <div class="body"><h3>الذكاء الاصطناعي</h3><p>إزاي الآلة بتتعلم وتشوف، بمشاريع بسيطة.</p><a class="btn b-ghost" href="register.html?course=ai">بلّغني لما يبدأ</a></div>
+        </article>
+      </div>
+
+      <div class="games">
+        <h3>وفي أولمبياد <bdi>MRC</bdi> أكتر من 30 لعبة</h3>
+        <p class="g-note"><span class="g on">✓</span> = بندرّب عليها دلوقتي في GenX</p>
+        <dl>
+          <div><dt>🏁 سباقات</dt><dd><span class="g on">الماراثون ✓</span><span class="g on">سباق الحواجز ✓</span><span class="g on">التتابع ✓</span><span class="g">الماراثون توربو</span><span class="g">الرالي</span><span class="g">الدراجة الجبلية</span><span class="g">التجديف</span></dd></div>
+          <div><dt>🥊 مصارعة (سومو)</dt><dd><span class="g">مصارعة 1 كجم</span><span class="g">ميني سومو 500 جم</span><span class="g">مايكرو سومو 100 جم</span><span class="g">نانو سومو 25 جم</span><span class="g">ميجا سومو 3 كجم</span><span class="g">مصارعة القفص</span></dd></div>
+          <div><dt>⚽ كورة</dt><dd><span class="g">كرة القدم</span><span class="g">الهوكي</span><span class="g">البولينج</span><span class="g">كرة الماء</span></dd></div>
+          <div><dt>🏋️ ألعاب قوى</dt><dd><span class="g">رفع الأثقال</span><span class="g">رمي الجلة</span><span class="g">الرماية بالقوس</span><span class="g">الرماية</span><span class="g">الخماسي</span></dd></div>
+          <div><dt>🤖 روبوت بشري</dt><dd><span class="g">سباق</span><span class="g">سباق حواجز</span><span class="g">رفع أثقال</span><span class="g">مصارعة</span></dd></div>
+          <div><dt>🚁 درونز</dt><dd><span class="g">سباق الدرونز</span><span class="g">كرة قدم بالدرون</span><span class="g">سلة بالدرون</span></dd></div>
+          <div><dt>💡 ابتكار</dt><dd><span class="g">معرض <bdi>Eureka</bdi></span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-sec p-levels" id="levels-map">
+    <div class="wrap">
+      <div class="sec-head"><span class="pill">الكورس من جوّه</span><h2>8 مراحل زي الألعاب، وآخرها الكأس</h2></div>
+      <ol class="levels">
+        <li><span class="dot">1</span><span>الروبوت وأولمبياد MRC</span></li>
+        <li><span class="dot">2</span><span>الهيكل والعجل</span></li>
+        <li><span class="dot">3</span><span>الحساسات</span></li>
+        <li><span class="dot">4</span><span>أول برنامج</span></li>
+        <li><span class="dot">5</span><span>الماراثون</span></li>
+        <li><span class="dot">6</span><span>سباق الحواجز</span></li>
+        <li><span class="dot">7</span><span>التتابع</span></li>
+        <li><span class="dot">🏆</span><span>يوم المسابقة</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="p-sec p-faq" id="faq">
+    <div class="wrap">
+      <div class="sec-head"><span class="pill">الأسئلة</span><h2>أسئلة بتتسأل كتير</h2></div>
+      <div class="faq">
+        <details open><summary>ابني لازم يكون عنده خبرة قبل كده؟</summary>
+          <p>لا. مستوى <bdi>Basic</bdi> معمول للمبتدئين: بيبني روبوت من طقم تعليمي ويبرمجه بالبلوكات. ولو عنده خبرة وسنه من 12 لـ 18، يقدر يبدأ <bdi>Advanced</bdi> على طول.</p></details>
+        <details><summary>الكورسات لأي سن؟</summary>
+          <p>من 10 لـ 18 سنة: مستوى <bdi>Basic</bdi> من 10 لـ 12 سنة، ومستوى <bdi>Advanced</bdi> من 12 لـ 18 سنة. ولو مش متأكد، اختار «ساعدونا نختار» في صفحة التسجيل وإحنا نرشّحلك.</p></details>
+        <details><summary>الكورس أونلاين ولا حضوري؟</summary>
+          <p>حضوري: حصتين في الأسبوع، كل حصة حوالي ساعتين، ومعاه مادة أونلاين للمراجعة. أماكن المعامل والمواعيد هنعلنها قريب.</p></details>
+        <details><summary>الكورس بكام؟</summary>
+          <p>السعر لسه بيتحدد. سجّل دلوقتي، وأول ما يتحدد هنتواصل معاكم بالتفاصيل.</p></details>
+        <details><summary>الفريق بيتكون إزاي؟</summary>
+          <p>من 2 لـ 3 طلاب، ومعاهم مشرف عنده 20 سنة أو أكتر. الطلاب بيبنوا ويبرمجوا بنفسهم، والمشرف بيوجّه بس. ولعبة التتابع محتاجة فريقين من نفس المدرسة.</p></details>
+        <details><summary>مين اللي بيسافر كريت؟</summary>
+          <p>أحسن الفرق في التصفيات الوطنية في مصر بتسافر لأولمبياد <bdi>MRC</bdi> في كريت، من 23 لـ 26 أبريل 2027. لازم جواز سفر ساري وموافقة موثقة من الوالدين، ومع الفرق مرافقين، ومرافِقة للبنات. ولو فريق مقدرش يسافر، مكانه بيروح للفريق اللي بعده. عدد الفرق اللي هتسافر وتكلفة السفر لسه بيتحددوا.</p></details>
+        <details><summary>ينفع ابني يستخدم الذكاء الاصطناعي وهو بيبرمج؟</summary>
+          <p>أيوه، بشرط إنه يفهم برنامجه. في الفحص الفني الفريق بيشرح برنامجه على اللابتوب، ولو مفهمهوش بيتزاد 20% على زمنه.</p></details>
+        <details><summary>أسجّل إزاي؟</summary>
+          <p>دوس «سجّل الآن» واملا 3 خطوات: بيانات المبرمج الصغير، وبيانات ولي الأمر، والكورس. وبعدها هنتواصل معاكم.</p></details>
+      </div>
+      <div class="ask" id="contact">
+        <span class="ask-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.4"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></span>
+        <div class="ask-tx"><h3>سؤالك مش هنا؟</h3><p>ابعتلنا سؤالك على واتساب، على رقم مصر أو رقم اليونان.</p></div>
+        <div class="ask-acts">
+          <!-- The real WhatsApp numbers and links are removed in this public copy -->
+          <a class="btn b-wa wa-num" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>واتساب مصر<small><bdi dir="ltr">XXXXXXXXXXX</bdi></small></span></a>
+          <a class="btn b-wa wa-num" href="#contact"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>واتساب اليونان<small><bdi dir="ltr">XXXXXXXXXXX</bdi></small></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-sec p-cta">
+    <div class="wrap">
+      <h2>ابدأ رحلة ابنك مع GenX</h2>
+      <p>من أول حصة لحد أولمبياد MRC في كريت</p>
+      <a class="btn b-sun" href="register.html">سجّل الآن</a>
+    </div>
+  </section>
+
+  <footer class="p-foot">
+    <div class="wrap"><span class="wordmark">Gen<span>X</span></span><span>© 2026 GenX</span></div>
+  </footer>
+</main>
+
+
+<script>
+// ---------- countdown to MRC 2027 ----------
+(function () {
+  const end = new Date("2027-04-23T00:00:00+03:00").getTime();
+  const q = (u) => document.querySelector(`#cd [data-u="${u}"]`), pad = (n) => String(n).padStart(2, "0");
+  function tick() {
+    let s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+    q("d").textContent = d; q("h").textContent = pad(h); q("m").textContent = pad(m); q("s").textContent = pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// ---------- robot on the track (speed slider, wobble, ramp) ----------
+(function () {
+  const path = document.getElementById("trackPath"), robot = document.getElementById("robot"), inner = document.getElementById("robotInner");
+  const speedEl = document.getElementById("speed"), lapEl = document.getElementById("lap"), msgEl = document.getElementById("msg"), pp = document.getElementById("pp");
+  const len = path.getTotalLength();
+  const RAMP_AT = 0.36 * len, RAMP_HALF = 34;           // ramp centre and half-length along the track
+
+  // draw the ramp across the line, turned with the track
+  const c = path.getPointAtLength(RAMP_AT), c2 = path.getPointAtLength(RAMP_AT + 1);
+  const ang = Math.atan2(c2.y - c.y, c2.x - c.x) * 180 / Math.PI;
+  document.getElementById("ramp").innerHTML =
+    `<g transform="translate(${c.x} ${c.y}) rotate(${ang})">
+       <rect class="ramp-base" x="${-RAMP_HALF}" y="-26" width="${RAMP_HALF * 2}" height="52" rx="8"/>
+       ${[-24, -12, 0, 12, 24].map((x) => `<line class="ramp-stripe" x1="${x}" y1="-22" x2="${x}" y2="22"/>`).join("")}
+     </g>
+     <text class="lbl" x="${c.x}" y="${c.y - 34}" text-anchor="middle">منحدر</text>`;
+
+  const pxPerSec = (v) => 30 + v * 26;                  // slider 1..10 -> track speed
+  let dist = 0, last = null, t = 0;
+  let running = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function message(v) {
+    if (v >= 10) return "خرج من الخط! في الماراثون ده معناه 180 ثانية 😅";
+    if (v >= 8) return "سريع أوي! الروبوت بيتمايل وممكن يخرج من الخط. الثبات الأول، وبعدين السرعة.";
+    if (v <= 3) return "ثابت بس بطيء. جرّب تزوّد السرعة شوية.";
+    return "حلو! ثابت وسريع ✅";
+  }
+  function updateText() {
+    const v = +speedEl.value;
+    lapEl.textContent = (len / pxPerSec(v)).toFixed(1);
+    msgEl.textContent = message(v);
+  }
+  function place() {
+    const v = +speedEl.value, d = ((dist % len) + len) % len;
+    const p = path.getPointAtLength(d), p2 = path.getPointAtLength((d + 1) % len);
+    let a = Math.atan2(p2.y - p.y, p2.x - p.x);
+    // wobble sideways when too fast
+    const amp = v >= 8 ? (v - 7) * (v >= 10 ? 9 : 5) : 0;
+    const off = amp * Math.sin(t * 9);
+    const x = p.x - Math.sin(a) * off, y = p.y + Math.cos(a) * off;
+    // grow a little while climbing the ramp
+    const r = Math.abs(d - RAMP_AT) < RAMP_HALF ? Math.cos((d - RAMP_AT) / RAMP_HALF * Math.PI / 2) : 0;
+    const s = 1 + 0.22 * r;
+    robot.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 180 / Math.PI + off * 1.2).toFixed(1)}) scale(${s.toFixed(3)})`);
+  }
+  function frame(now) {
+    if (last === null) last = now;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (running) { dist += pxPerSec(+speedEl.value) * dt; t += dt; place(); }
+    requestAnimationFrame(frame);
+  }
+  function setRunning(on) {
+    running = on;
+    pp.setAttribute("aria-label", on ? "وقّف الروبوت" : "شغّل الروبوت");
+    pp.innerHTML = on
+      ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>';
+  }
+  speedEl.addEventListener("input", updateText);
+  pp.addEventListener("click", () => setRunning(!running));
+  setRunning(running);
+  updateText(); place(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

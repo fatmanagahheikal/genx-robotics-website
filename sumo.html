@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenX · سومو الروبوتات: جينو X ضد جينو Y</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap">
+<style>
+/* same colours and pieces as index.html ("سما وشمس" + orange as a fill with navy text) */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font: 400 17px/1.75 "Cairo", "Segoe UI", Tahoma, sans-serif; color: #3A4A5C; background: #fff; }
+img, svg { display: block; max-width: 100%; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.site { --bg: #E4F3FF; --bg2: #FFF8D6; --sky: #BFE3FF; --primary: #1769C9; --ink: #0E2D52; --text: #3A4A5C; --c1: #CFE9FF; --c2: #FFF0B3; --c3: #DDEBFF;
+  --orange: #FF9500; --orange-hi: #FFB72E; --orange-lo: #FF8000; --glow: rgba(255, 149, 0, .45);
+  --head: "Baloo Bhaijaan 2", "Cairo", sans-serif; color: var(--text); overflow: hidden; }
+.site h1, .site h2, .site h3 { font-family: var(--head); color: var(--ink); margin: 0; line-height: 1.25; text-wrap: balance; }
+.site p { margin: 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 26px; border-radius: 999px; font: 700 17px/1.2 "Cairo"; text-decoration: none; border: 2.5px solid transparent; cursor: pointer; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px) scale(1.02); }
+.b-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, .14); }
+.b-ghost { background: #fff; color: var(--primary); border-color: var(--primary); }
+.b-sun { background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%, var(--orange-lo)); color: var(--ink);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .12), 0 10px 26px var(--glow), inset 0 2px 0 rgba(255, 255, 255, .45); }
+.pill { font: 800 14px "Cairo"; color: var(--ink); background: linear-gradient(180deg, var(--orange-hi), var(--orange)); padding: 5px 16px; border-radius: 999px; }
+
+/* nav */
+.p-nav-shell { background: var(--bg); padding: 14px 0 0; }
+.p-nav { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 24px; padding: 10px 12px 10px 22px; box-shadow: 0 8px 0 rgba(14, 45, 82, .05), 0 10px 30px rgba(14, 45, 82, .06); }
+.wordmark { font: 800 34px/1 var(--head); color: var(--primary); letter-spacing: -.01em; direction: ltr; text-decoration: none; display: flex; align-items: center; gap: 2px; }
+.wordmark span { color: var(--primary); background: linear-gradient(180deg, var(--orange-hi), var(--orange) 60%, var(--orange-lo)); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .45);
+  border-radius: 12px; padding: 2px 9px 0; margin-inline-start: 3px; transform: rotate(-6deg); display: inline-block; }
+.p-nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font: 700 16px "Cairo"; color: var(--ink); }
+.p-nav ul a { color: inherit; text-decoration: none; }
+.p-nav .acts { margin-inline-start: auto; display: flex; gap: 10px; }
+.p-nav .btn { padding: 9px 20px; font-size: 15.5px; }
+
+/* game */
+.s-game { background: var(--bg); padding: 34px 0 60px; }
+.sec-head { text-align: center; display: grid; gap: 10px; justify-items: center; margin-bottom: 26px; }
+.sec-head h1 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 800; }
+.sec-head .lead { font-size: 18.5px; max-width: 52ch; }
+.arena-card { max-width: 860px; margin: 0 auto; scroll-margin-top: 8px; background: #fff; border-radius: 30px; padding: 16px 16px 18px; box-shadow: 0 10px 0 rgba(14, 45, 82, .06), 0 24px 50px rgba(14, 45, 82, .12); }
+.score { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-bottom: 12px; }
+.side { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 18px; font: 800 17px "Cairo"; color: var(--ink); }
+.side.x { background: var(--c1); }
+.side.y { background: var(--c2); flex-direction: row-reverse; text-align: left; }
+.side .who { flex: 1; }
+.side .tag { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font: 800 20px/1 var(--head); flex: none; }
+.side.x .tag { background: var(--primary); color: #fff; }
+.side.y .tag { background: linear-gradient(180deg, var(--orange-hi), var(--orange)); color: var(--ink); }
+.pts { display: flex; gap: 5px; }
+.pts i { width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--ink); }
+.pts i.on { background: var(--ink); }
+.side.y .pts i.on { background: var(--orange); border-color: var(--orange-lo); }
+.side.x .pts i.on { background: var(--primary); border-color: var(--primary); }
+.mid { text-align: center; font: 700 13px/1.3 "Cairo"; color: var(--ink); }
+.mid b { display: block; font: 800 22px/1.2 "Cairo"; font-variant-numeric: tabular-nums; }
+/* the ring follows the screen height, so ring + arrows fit on one screen */
+.play-area { display: flex; gap: 16px; align-items: center; justify-content: center; }
+.stage { position: relative; border-radius: 22px; overflow: hidden; background: #fbfcfe; flex: 0 1 auto; min-width: 220px;
+  width: min(580px, calc(100vh - 120px)); width: min(580px, calc(100svh - 120px)); }
+.panel { flex: none; width: 200px; display: grid; gap: 10px; }
+.stage canvas { display: block; width: 100%; aspect-ratio: 1; touch-action: none; }
+.overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 20px;
+  background: rgba(14, 45, 82, .78); color: #fff; }
+.overlay[hidden] { display: none; }
+.overlay h2 { color: #fff; font-size: clamp(24px, 4vw, 34px); }
+.overlay p { font: 700 16.5px/1.6 "Cairo"; max-width: 34ch; }
+.ai-state { min-height: 4.5em; font: 700 14.5px/1.5 "Cairo"; color: var(--ink); text-align: center; }
+.msg { min-height: 3em; font: 800 15px/1.5 "Cairo"; color: var(--primary); text-align: center; }
+.pad { direction: ltr; display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 58px); gap: 8px; justify-content: center;
+  grid-template-areas: ". up ." "left down right"; user-select: none; -webkit-user-select: none; }
+.pad button { all: unset; cursor: pointer; display: grid; place-items: center; border-radius: 18px; background: var(--bg); color: var(--ink); box-shadow: 0 5px 0 rgba(14, 45, 82, .12); touch-action: none; -webkit-tap-highlight-color: transparent; }
+.pad button svg { width: 30px; height: 30px; }
+.pad button.on { background: linear-gradient(180deg, var(--orange-hi), var(--orange)); transform: translateY(3px); box-shadow: 0 2px 0 rgba(14, 45, 82, .12); }
+.pad button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.pad [data-k=up] { grid-area: up; } .pad [data-k=left] { grid-area: left; } .pad [data-k=down] { grid-area: down; } .pad [data-k=right] { grid-area: right; }
+.keys { text-align: center; font: 600 13.5px/1.9 "Cairo"; }
+.keys kbd { font: 700 13px "Cairo"; background: var(--bg); border-radius: 6px; padding: 1px 7px; color: var(--ink); }
+
+/* about sumo in MRC */
+.s-about { background: #fff; padding: 64px 0; }
+.s-about .sec-head h2 { font-size: clamp(28px, 3.2vw, 40px); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.fact { background: var(--bg); border-radius: 24px; padding: 20px 22px; }
+.fact:nth-child(2) { background: var(--bg2); }
+.fact .ic { font-size: 30px; line-height: 1; }
+.fact h3 { font-size: 21px; margin: 10px 0 4px; }
+.fact p { font-size: 15.5px; }
+.cats { margin-top: 26px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.cat { border: 3px solid var(--c1); border-radius: 24px; padding: 18px 22px; }
+.cat h3 { font-size: 21px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.cat .age { font: 800 13.5px "Cairo"; color: var(--ink); background: linear-gradient(180deg, var(--orange-hi), var(--orange)); padding: 3px 12px; border-radius: 999px; }
+.cat ul { margin: 8px 0 0; padding-inline-start: 20px; font-size: 15.5px; }
+.more { text-align: center; margin-top: 16px !important; font-size: 15.5px; }
+.soon { margin-top: 30px; background: var(--primary); color: #fff; border-radius: 26px; padding: 24px 28px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.soon h3 { color: #fff; font-size: 24px; }
+.soon p { color: #D6E9FF; }
+.soon .acts { margin-inline-start: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.soon .b-ghost { background: transparent; color: #fff; border-color: #fff; }
+.p-foot { background: var(--ink); color: rgba(255, 255, 255, .8); padding: 26px 0; font-size: 14px; }
+.p-foot .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.p-foot .wordmark { color: #fff; font-size: 28px; }
+.p-foot .wordmark span { color: var(--ink); }
+
+@media (max-width: 1000px) {
+  .p-nav ul { display: none; }
+  .facts, .cats { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .play-area { flex-direction: column; gap: 8px; }
+  .stage { width: min(100%, calc(100vh - 330px)); width: min(100%, calc(100svh - 330px)); min-width: 240px; }
+  .panel { width: 100%; gap: 4px; }
+  .ai-state, .msg { min-height: 1.5em; }
+}
+@media (max-width: 600px) {
+  .p-nav .b-ghost { display: none; }
+  .wrap { padding: 0 14px; }
+  .arena-card { padding: 10px 10px 14px; border-radius: 24px; }
+  .side { padding: 6px 8px; font-size: 14.5px; gap: 6px; } .side .tag { width: 28px; height: 28px; font-size: 17px; }
+  .pts i { width: 11px; height: 11px; }
+  .keys { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+<main class="site">
+  <div class="p-nav-shell">
+    <div class="wrap">
+      <nav class="p-nav" aria-label="قائمة الموقع">
+        <a class="wordmark" href="index.html" aria-label="GenX: الصفحة الرئيسية">Gen<span>X</span></a>
+        <ul><li><a href="index.html">الرئيسية</a></li><li><a href="index.html#courses">الكورسات</a></li><li><a href="#about">السومو في MRC</a></li><li><a href="index.html#faq">الأسئلة</a></li></ul>
+        <div class="acts"><a class="btn b-ghost" href="index.html#contact">تواصل معنا</a><a class="btn b-primary" href="register.html">سجّل الآن</a></div>
+      </nav>
+    </div>
+  </div>
+
+  <section class="s-game">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="pill">لعبة السومو</span>
+        <h1>جينو <bdi>X</bdi> ضد جينو <bdi>Y</bdi></h1>
+        <p class="lead">زُق جينو <bdi>Y</bdi> برّه الحلبة! وزي MRC بالظبط: أول واحد ياخد نقطتين يكسب الماتش.</p>
+      </div>
+
+      <div class="arena-card">
+        <div class="score">
+          <div class="side x"><span class="tag">X</span><span class="who">جينو <bdi>X</bdi> (إنت)</span><span class="pts" id="ptsX"><i></i><i></i></span></div>
+          <div class="mid">الجولة <span id="round">1</span><b id="clock">60</b>ثانية</div>
+          <div class="side y"><span class="tag">Y</span><span class="who">جينو <bdi>Y</bdi></span><span class="pts" id="ptsY"><i></i><i></i></span></div>
+        </div>
+        <div class="play-area">
+        <div class="stage">
+          <canvas id="ring" aria-label="حلبة السومو: جينو X الأزرق ضد جينو Y البرتقاني"></canvas>
+          <div class="overlay" id="overlay">
+            <h2 id="ovTitle">جاهز للماتش؟</h2>
+            <p id="ovText">إنت جينو <bdi>X</bdi> الأزرق. جينو <bdi>Y</bdi> البرتقاني بيلعب لوحده زي روبوتات السومو الحقيقية.</p>
+            <button class="btn b-sun" id="startBtn" type="button">ابدأ الماتش ▶</button>
+          </div>
+        </div>
+        <div class="panel">
+        <p class="ai-state" id="aiState" aria-live="polite"></p>
+        <p class="msg" id="msg" aria-live="polite"></p>
+        <div class="pad" aria-label="التحكم في جينو X">
+          <button type="button" data-k="up" aria-label="لقدّام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+          <button type="button" data-k="left" aria-label="لف شمال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg></button>
+          <button type="button" data-k="down" aria-label="لورا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+          <button type="button" data-k="right" aria-label="لف يمين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg></button>
+        </div>
+        <p class="keys">على الكمبيوتر: الأسهم<br>أو <kbd dir="ltr">W A S D</kbd></p>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-about" id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="pill">السومو في أولمبياد <bdi>MRC</bdi></span><h2>يعني إيه سومو الروبوتات؟</h2></div>
+      <div class="facts">
+        <div class="fact"><div class="ic">🤖</div><h3>الروبوت بيلعب لوحده</h3><p>في <bdi>MRC</bdi> الروبوت لازم يكون ذاتي الحركة: ممنوع ريموت أو بلوتوث أو واي فاي أثناء الجولة. الطالب بيبرمجه قبل الماتش، وهو بيتصرف لوحده.</p></div>
+        <div class="fact"><div class="ic">⚫</div><h3>الحلبة</h3><p>دايرة سودا قطرها حوالي 80 سم، وحواليها حافة بيضا. الروبوت اللي يخرج برّه الحلبة بيخسر الجولة.</p></div>
+        <div class="fact"><div class="ic">🏆</div><h3>الفوز</h3><p>النقطة بتيجي لما تزق الخصم برّه، أو يخرج هو لوحده. وأول روبوت ياخد نقطتين يكسب الماتش.</p></div>
+      </div>
+      <div class="cats">
+        <div class="cat"><h3>مصارعة 1 كجم <span class="age">من 10 سنين</span></h3>
+          <ul><li>مستوى <bdi>Basic</bdi> بالأطقم التعليمية، ومستوى <bdi>Advanced</bdi> بأي معالج.</li><li>الروبوت لحد 20×20 سم، ووزنه لحد 1 كجم.</li><li>الجولة دقيقة واحدة.</li></ul></div>
+        <div class="cat"><h3>ميني سومو 500 جم <span class="age">من 12 لـ 18 سنة</span></h3>
+          <ul><li>الروبوت يدخل في مربع 10×10 سم.</li><li>وزنه أقل من 500 جرام.</li><li>الماتش 3 جولات في 3 دقايق.</li></ul></div>
+      </div>
+      <p class="more">وفي <bdi>MRC</bdi> كمان: مايكرو سومو، ونانو سومو، وميجا سومو، ومصارعة القفص، ومصارعة الروبوت البشري.</p>
+      <div class="soon">
+        <div><h3>تراك السومو في GenX قريبًا</h3><p>سجّل اهتمامك، وأول ما يبدأ هنبلّغك.</p></div>
+        <div class="acts"><a class="btn b-sun" href="register.html?course=sumo">بلّغني لما يبدأ</a><a class="btn b-ghost" href="index.html#courses">شوف الكورسات</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="p-foot">
+    <div class="wrap"><a class="wordmark" href="index.html" aria-label="GenX">Gen<span>X</span></a><span>© 2026 GenX</span></div>
+  </footer>
+</main>
+
+<script>
+// ===== Sumo: جينو X (player, blue) vs جينو Y (autonomous, orange) =====
+// The board is drawn in 600×600 units and scaled to the canvas.
+(function () {
+  const W = 600, C = { x: 300, y: 300 };
+  const RING = 262, BLACK = 248;                 // outer edge of the white border / black floor
+  const HALF = 26, HIT = 29;                     // robot half-size / collision radius
+  const ROUND_SECS = 60, WIN_POINTS = 2;
+  const PUSH = 900, DAMP_F = 3.5, DAMP_L = 7;    // drive force, damping along / across the wheels
+  const SENSOR_RANGE = 330, SENSOR_HALF = 0.45;  // Y's distance sensor: range and half-angle (rad)
+
+  const cv = document.getElementById("ring"), ctx = cv.getContext("2d");
+  const $ = (id) => document.getElementById(id);
+  const overlay = $("overlay"), ovTitle = $("ovTitle"), ovText = $("ovText"), startBtn = $("startBtn");
+  const aiStateEl = $("aiState"), msgEl = $("msg"), clockEl = $("clock"), roundEl = $("round");
+
+  const X = { name: "X", body: "#1769C9", letter: "#fff" };
+  const Y = { name: "Y", body: "#FF9500", letter: "#0E2D52" };
+  const keys = { up: false, down: false, left: false, right: false };
+
+  let state = "idle", tState = 0, clock = ROUND_SECS, round = 1, score = { X: 0, Y: 0 }, loser = null, cd = 0;
+  let ai = { mode: "search", t: 0, lastSide: 1 }, aiText = "";
+
+  function place() {
+    Object.assign(X, { x: C.x + 120, y: C.y, a: Math.PI, vx: 0, vy: 0, s: 1, out: false });
+    Object.assign(Y, { x: C.x - 120, y: C.y, a: 0, vx: 0, vy: 0, s: 1, out: false });
+    ai = { mode: "search", t: 0, lastSide: 1 };
+  }
+
+  // ---------- canvas size ----------
+  function fit() {
+    const w = cv.clientWidth, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr);
+    ctx.setTransform(cv.width / W, 0, 0, cv.height / W, 0, 0);
+    draw();
+  }
+  addEventListener("resize", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(cv);
+
+  // ---------- physics ----------
+  function drive(r, thrust, turn, turnRate, dt) {
+    r.a += turn * turnRate * dt;
+    const hx = Math.cos(r.a), hy = Math.sin(r.a);
+    let f = r.vx * hx + r.vy * hy, l = -r.vx * hy + r.vy * hx;     // speed along / across the wheels
+    f *= Math.exp(-DAMP_F * dt); l *= Math.exp(-DAMP_L * dt);
+    f += thrust * PUSH * dt;
+    r.vx = f * hx - l * hy; r.vy = f * hy + l * hx;
+    r.x += r.vx * dt; r.y += r.vy * dt;
+  }
+  function collide() {
+    let dx = Y.x - X.x, dy = Y.y - X.y, d = Math.hypot(dx, dy) || 0.001;
+    if (d >= HIT * 2) return;
+    const nx = dx / d, ny = dy / d, over = HIT * 2 - d;
+    X.x -= nx * over / 2; X.y -= ny * over / 2; Y.x += nx * over / 2; Y.y += ny * over / 2;
+    const rel = (Y.vx - X.vx) * nx + (Y.vy - X.vy) * ny;               // < 0 while they close in
+    if (rel < 0) {
+      const j = rel * (1 + 0.25) / 2;                                    // equal mass, a little bounce
+      X.vx += j * nx; X.vy += j * ny; Y.vx -= j * nx; Y.vy -= j * ny;
+    }
+  }
+  const distC = (r) => Math.hypot(r.x - C.x, r.y - C.y);
+  const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+  // ---------- جينو Y: plays by itself, like a real sumo robot ----------
+  function brain(dt) {
+    const fx = Y.x + Math.cos(Y.a) * HALF, fy = Y.y + Math.sin(Y.a) * HALF;   // front edge (floor sensor)
+    const seesWhite = Math.hypot(fx - C.x, fy - C.y) > BLACK;
+    const dx = X.x - Y.x, dy = X.y - Y.y, dist = Math.hypot(dx, dy);
+    const diff = wrap(Math.atan2(dy, dx) - Y.a);
+    const seesX = Math.abs(diff) < SENSOR_HALF && dist < SENSOR_RANGE;
+    if (Math.abs(diff) > 0.05) ai.lastSide = Math.sign(diff);
+
+    if (ai.mode === "back" || ai.mode === "turn") ai.t -= dt;
+    if (seesWhite && ai.mode !== "back" && ai.mode !== "turn") { ai.mode = "back"; ai.t = 0.32; }
+    else if (ai.mode === "back" && ai.t <= 0) { ai.mode = "turn"; ai.t = 0.3; }
+    else if (ai.mode === "turn" && ai.t <= 0) ai.mode = "search";
+    else if (ai.mode !== "back" && ai.mode !== "turn") ai.mode = seesX ? "attack" : "search";
+
+    let thrust = 0, turn = 0;
+    if (ai.mode === "back") { thrust = -0.9; }
+    else if (ai.mode === "turn") {                                        // face the middle again
+      const toC = wrap(Math.atan2(C.y - Y.y, C.x - Y.x) - Y.a);
+      turn = Math.max(-1, Math.min(1, toC * 3)); thrust = 0.2;
+    } else if (ai.mode === "attack") { thrust = 0.86; turn = Math.max(-1, Math.min(1, diff * 4)); }
+    else { thrust = 0.12; turn = ai.lastSide; }                           // spin toward where X was last seen
+
+    const t = ai.mode === "attack" ? "⚡ جينو Y شافك بحساس المسافة، وبيهجم!"
+      : ai.mode === "back" || ai.mode === "turn" ? "⚪ جينو Y شاف الحافة البيضا بحساس الأرض، ورجع لورا."
+      : "🔍 جينو Y بيلف ويدوّر عليك بحساس المسافة…";
+    if (t !== aiText) { aiText = t; aiStateEl.textContent = t; }
+    return { thrust, turn };
+  }
+
+  // ---------- game flow ----------
+  function setPts() {
+    for (const k of ["X", "Y"]) $("pts" + k).querySelectorAll("i").forEach((i, n) => i.classList.toggle("on", n < score[k]));
+    roundEl.textContent = round; clockEl.textContent = Math.ceil(clock);
+  }
+  function startMatch() {
+    document.querySelector(".arena-card").scrollIntoView({ block: "start", behavior: "smooth" });
+    score = { X: 0, Y: 0 }; round = 1; msgEl.textContent = ""; startRound();
+  }
+  function startRound() {
+    place(); clock = ROUND_SECS; loser = null; setPts();
+    overlay.hidden = true; state = "countdown"; cd = 3.6; aiText = ""; aiStateEl.textContent = "";
+    cv.focus({ preventScroll: true });
+  }
+  const tips = ["جرّب تلف وتهاجمه من الجنب: من هناك مش بيعرف يزقّك.", "خلّي بالك من الحافة البيضا!", "لو بقيتوا وش لوش، اتحرك بسرعة وغيّر الزاوية."];
+  function endRound(who) {             // who = winner of the round, or null when time runs out
+    state = "pause"; tState = 1.6;
+    if (who) score[who]++;
+    setPts();
+    if (who === "X") msgEl.textContent = "جولة لجينو X! 🎉";
+    else if (who === "Y") msgEl.textContent = "جينو Y زقّك برّه 😅 " + tips[(round - 1) % tips.length];
+    else msgEl.textContent = "خلص الوقت! الجولة تعادل.";
+  }
+  function afterPause() {
+    if (score.X >= WIN_POINTS || score.Y >= WIN_POINTS) {
+      state = "over"; const won = score.X >= WIN_POINTS;
+      ovTitle.textContent = won ? "🏆 جينو X كسب الماتش!" : "جينو Y كسب المرة دي";
+      ovText.textContent = won ? `برافو! كسبت ${score.X}–${score.Y}. في MRC الروبوت بتاعك هيلعب لوحده، وإنت اللي هتبرمجه.` : `النتيجة ${score.X}–${score.Y}. جرّب تاني، وهاجمه من الجنب!`;
+      startBtn.textContent = "ماتش جديد ▶"; overlay.hidden = false; aiStateEl.textContent = ""; startBtn.focus();
+    } else { round++; startRound(); }
+  }
+
+  let last = null;
+  function frame(now) {
+    if (last === null) last = now;
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (state === "countdown") { cd -= dt; if (cd <= 0) { state = "play"; msgEl.textContent = ""; } }
+    else if (state === "play") {
+      const thrust = (keys.up ? 1 : 0) - (keys.down ? 0.8 : 0), turn = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      drive(X, thrust, turn, 3.6, dt);
+      const b = brain(dt); drive(Y, b.thrust, b.turn, 3.1, dt);
+      collide();
+      clock -= dt; clockEl.textContent = Math.max(0, Math.ceil(clock));
+      const xo = distC(X) > RING, yo = distC(Y) > RING;
+      if (xo || yo) {
+        loser = xo && yo ? (distC(X) > distC(Y) ? X : Y) : xo ? X : Y;   // both out: the one further out loses
+        loser.out = true; state = "fall"; tState = 0.6;
+      } else if (clock <= 0) endRound(null);
+    } else if (state === "fall") {
+      tState -= dt; loser.s = Math.max(0.45, loser.s - dt * 0.9);
+      loser.x += loser.vx * dt * 0.6; loser.y += loser.vy * dt * 0.6;
+      if (tState <= 0) endRound(loser === X ? "Y" : "X");
+    } else if (state === "pause") { tState -= dt; if (tState <= 0) afterPause(); }
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- drawing ----------
+  function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+  function drawRobot(r, look) {
+    ctx.save(); ctx.translate(r.x, r.y);
+    ctx.globalAlpha = r.out ? Math.max(0.25, r.s - 0.2) : 1;
+    ctx.scale(r.s, r.s);
+    ctx.save(); ctx.rotate(r.a);
+    ctx.fillStyle = "rgba(0,0,0,.25)"; rr(-HALF + 3, -HALF + 5, HALF * 2, HALF * 2, 10); ctx.fill();   // shadow
+    ctx.fillStyle = "#16202b";                                                                         // wheels
+    rr(-16, -HALF - 6, 30, 9, 4); ctx.fill(); rr(-16, HALF - 3, 30, 9, 4); ctx.fill();
+    ctx.fillStyle = r.body; rr(-HALF, -HALF, HALF * 2, HALF * 2, 11); ctx.fill();                      // body
+    ctx.fillStyle = "#5b6776"; ctx.beginPath();                                                        // front blade
+    ctx.moveTo(HALF - 4, -HALF); ctx.lineTo(HALF + 7, -HALF + 4); ctx.lineTo(HALF + 7, HALF - 4); ctx.lineTo(HALF - 4, HALF); ctx.closePath(); ctx.fill();
+    for (const ey of [-10, 10]) {                                                                      // eyes look forward
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(14, ey, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#16202b"; ctx.beginPath(); ctx.arc(16.5, ey, 3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+    ctx.fillStyle = r.letter; ctx.font = "800 26px 'Baloo Bhaijaan 2', Cairo, sans-serif";               // letter stays upright
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(r.name, -9 * Math.cos(r.a), -9 * Math.sin(r.a) + 2);
+    ctx.restore();
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, W);
+    ctx.fillStyle = "#BFE3FF";                                                                         // dotted table
+    for (let x = 10; x < W; x += 20) for (let y = 10; y < W; y += 20) { ctx.beginPath(); ctx.arc(x, y, 1.6, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = "rgba(14,45,82,.18)"; ctx.beginPath(); ctx.arc(C.x + 4, C.y + 9, RING, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(C.x, C.y, RING, 0, Math.PI * 2); ctx.fill();         // white border
+    ctx.fillStyle = "#16202b"; ctx.beginPath(); ctx.arc(C.x, C.y, BLACK, 0, Math.PI * 2); ctx.fill();    // black floor
+    ctx.strokeStyle = "#3b4756"; ctx.lineWidth = 6; ctx.lineCap = "round";                             // start lines
+    for (const sx of [-60, 60]) { ctx.beginPath(); ctx.moveTo(C.x + sx, C.y - 30); ctx.lineTo(C.x + sx, C.y + 30); ctx.stroke(); }
+    if (X.x === undefined) return;
+    if (state === "play" || state === "fall") {                                                        // Y's distance sensor
+      const on = ai.mode === "attack";
+      ctx.fillStyle = on ? "rgba(255,149,0,.30)" : "rgba(255,149,0,.13)";
+      ctx.save(); ctx.beginPath(); ctx.arc(C.x, C.y, RING, 0, Math.PI * 2); ctx.clip();                  // keep it on the ring
+      ctx.beginPath(); ctx.moveTo(Y.x, Y.y); ctx.arc(Y.x, Y.y, SENSOR_RANGE, Y.a - SENSOR_HALF, Y.a + SENSOR_HALF); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+    const order = X.out ? [X, Y] : Y.out ? [Y, X] : [X, Y];
+    order.forEach((r) => drawRobot(r));
+    if (state === "countdown") {
+      const n = Math.ceil(cd - 0.6), txt = n > 0 ? String(n) : "يلا!";
+      ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.font = "800 110px 'Baloo Bhaijaan 2', Cairo, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, C.x, C.y - 120);
+    }
+  }
+
+  // ---------- controls ----------
+  const keyMap = { ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right" };
+  const live = () => state === "play" || state === "countdown" || state === "fall" || state === "pause";
+  addEventListener("keydown", (e) => { const k = keyMap[e.code]; if (k && live()) { keys[k] = true; e.preventDefault(); } });
+  addEventListener("keyup", (e) => { const k = keyMap[e.code]; if (k) keys[k] = false; });
+  addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+  document.querySelectorAll(".pad button").forEach((b) => {
+    const k = b.dataset.k, on = (v) => (e) => { keys[k] = v; b.classList.toggle("on", v); if (v) e.preventDefault(); };
+    b.addEventListener("pointerdown", on(true)); ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, on(false)));
+    b.addEventListener("contextmenu", (e) => e.preventDefault());
+  });
+  startBtn.addEventListener("click", startMatch);
+  cv.tabIndex = -1;
+
+  place(); fit(); setPts(); requestAnimationFrame(frame);
+  document.fonts && document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
